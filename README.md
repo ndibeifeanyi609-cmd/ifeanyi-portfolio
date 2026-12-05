@@ -11,14 +11,14 @@ Personal portfolio showcasing software development, digital product building, so
 
 Independent and concept projects are labelled clearly. ChatTBM is an active development project, not a claimed production launch.
 
-## Technical areas
+## Professional focus
 
-- HTML, CSS and JavaScript
-- Node.js and API integration
-- PostgreSQL fundamentals
-- Git and GitHub
-- Responsive web development
-- Software testing and quality assurance
+- **Software development:** HTML, CSS, JavaScript, Node.js, API integration, PostgreSQL fundamentals, Git and GitHub.
+- **Software testing and QA:** staging validation, authentication workflow checks, issue investigation and feedback-led improvements.
+- **Digital product development:** product planning, feature shaping, user feedback and iterative improvement.
+- **Brand and web design:** brand identity concepts, website layouts and responsive presentation.
+
+Technical depth varies by tool and is developed through hands-on personal projects. ChatTBM remains in staging; it is not presented as a production launch.
 
 ## Built with
 
