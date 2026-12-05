@@ -16,6 +16,7 @@ header { border-bottom: 1px solid #222938; }
 .navbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .brand { font-weight: 800; text-decoration: none; letter-spacing: .04em; }
 nav { display: flex; gap: 1.4rem; }
+nav[hidden] { display: flex; }
 nav a { color: #b9c2d2; text-decoration: none; }
 nav a:hover, nav a:focus { color: #fff; }
 #menu-button { display: none; }
