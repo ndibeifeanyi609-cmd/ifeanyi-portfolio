@@ -42,3 +42,24 @@ footer { padding: 2rem 0; color: #9ba7bb; border-top: 1px solid #222938; }
   .projects { grid-template-columns: 1fr; }
   .hero { padding: 72px 0 60px; }
 }
+
+/* Portfolio project gallery */
+.project { overflow: hidden; }
+.project-image {
+  display: block;
+  width: calc(100% + 2.8rem);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: -1.4rem -1.4rem 1.25rem;
+  border-bottom: 1px solid #273247;
+}
+.project-link {
+  display: inline-block;
+  margin-top: .4rem;
+  color: #91b4ff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.project-link:hover, .project-link:focus { color: #fff; text-decoration: underline; }
