@@ -19,7 +19,7 @@ test("portfolio includes the expected project concepts", () => {
 });
 
 test("homepage links its stylesheet and script", () => {
-  assert.match(html, /src="src\/style\.css"/);
+  assert.match(html, /href="src\\/style\\.css"/);
   assert.match(html, /src="src\/script\.js"/);
   assert.ok(css.includes("@media"));
   assert.ok(script.includes("addEventListener"));
