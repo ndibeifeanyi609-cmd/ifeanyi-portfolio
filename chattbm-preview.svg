@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">ChatTBM — Logo Design and Brand Identity</title>
+  <desc id="desc">ChatTBM brand identity portfolio preview with a neon blue and purple chat-inspired mark.</desc>
+  <defs>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00D9FF"/>
+      <stop offset="0.52" stop-color="#315BFF"/>
+      <stop offset="1" stop-color="#E000FF"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" fill="#030306"/>
+  <text x="76" y="235" fill="#F7F8FC" font-family="Arial, Helvetica, sans-serif" font-size="67" font-weight="700">Logo Design &amp;</text>
+  <text x="76" y="320" fill="url(#neon)" font-family="Arial, Helvetica, sans-serif" font-size="67" font-weight="700">Brand Identity</text>
+  <rect x="78" y="365" width="170" height="6" rx="3" fill="url(#neon)"/>
+  <text x="78" y="430" fill="#F7F8FC" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600">Self-initiated portfolio project</text>
+  <text x="78" y="470" fill="#F7F8FC" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600">Not commissioned client work</text>
+  <text x="78" y="590" fill="#A8AFBF" font-family="Arial, Helvetica, sans-serif" font-size="18">AI-powered content and productivity assistant</text>
+  <g filter="url(#glow)" fill="none" stroke="url(#neon)" stroke-width="24" stroke-linecap="round">
+    <path d="M690 185 C755 72 1000 65 1080 185"/>
+    <path d="M690 490 C755 603 1000 610 1080 490"/>
+    <path d="M725 225 C790 140 985 140 1045 225" stroke-width="5"/>
+    <path d="M725 450 C790 535 985 535 1045 450" stroke-width="5"/>
+  </g>
+  <g transform="translate(650 255)">
+    <path d="M35 48 C35 5 72 -20 117 -20 H435 C482 -20 515 10 515 52 C515 96 482 125 435 125 H117 C72 125 35 96 35 52 Z" fill="#080A13" stroke="url(#neon)" stroke-width="7"/>
+    <path d="M58 105 L28 145 L28 92" fill="#080A13" stroke="#F7F8FC" stroke-width="12" stroke-linejoin="round"/>
+    <circle cx="95" cy="52" r="13" fill="#00D9FF"/>
+    <circle cx="135" cy="52" r="13" fill="#536BFF"/>
+    <circle cx="175" cy="52" r="13" fill="#D800FF"/>
+    <text x="205" y="76" fill="#F7F8FC" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700">Chat</text>
+    <text x="365" y="76" fill="url(#neon)" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700">TBM</text>
+  </g>
+</svg>
