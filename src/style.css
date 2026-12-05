@@ -64,3 +64,16 @@ footer { padding: 2rem 0; color: #9ba7bb; border-top: 1px solid #222938; }
   text-decoration: none;
 }
 .project-link:hover, .project-link:focus { color: #fff; text-decoration: underline; }
+
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem 1.5rem;
+  max-width: 760px;
+  padding-left: 1.2rem;
+  color: #b9c2d2;
+}
+#about h3 { margin: 1.8rem 0 .7rem; }
+@media (max-width: 650px) {
+  .skills-list { grid-template-columns: 1fr; }
+}
