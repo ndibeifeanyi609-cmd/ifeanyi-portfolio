@@ -35,3 +35,6 @@ jobs:
 
       - name: Run Python unit tests
         run: python -m pytest -v python-tests
+
+      - name: Run Python API tests
+        run: python -m pytest -v python-api-testing
