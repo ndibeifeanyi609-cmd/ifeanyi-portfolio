@@ -8,7 +8,7 @@
 </head>
 <body class="test-plan-page">
 <a class="skip-link" href="#test-plan-content">Skip to test plan</a>
-<header><div class="container navbar"><a class="brand" href="./">IFEANYI NDIBE</a><nav class="plan-nav"><a href="./">Portfolio</a><a href="./qa-case-studies.html">QA case studies</a><a href="./resume.html">Professional CV</a></nav></div></header>
+<header><div class="container navbar"><a class="brand" href="./">IFEANYI NDIBE</a><nav class="plan-nav"><a href="./">Portfolio</a><a href="./qa-case-studies.html">QA case studies</a><a href="./qa-test-execution.html">Test execution report</a><a href="./resume.html">Professional CV</a></nav></div></header>
 <main id="test-plan-content">
 <section class="plan-hero"><div class="container">
 <div class="section-kicker">Software testing &amp; quality assurance</div>
@@ -82,16 +82,16 @@
 <p class="test-purpose">Verify the portfolio's source checks and automated tests after profile and QA documentation changes.</p>
 <div class="test-meta"><span><b>Environment</b> GitHub Actions</span><span><b>Type</b> Automated regression</span><span><b>Runtime</b> Node.js 20</span></div>
 <p class="test-result"><b>Expected:</b> JavaScript syntax validation and automated site tests complete successfully.</p>
-<p class="test-result"><b>Observed:</b> Portfolio CI run #77 completed successfully on <code>main</code> for merge commit <code>7230cdc</code>. The Node.js 20 check passed.</p>
+<p class="test-result"><b>Observed:</b> Portfolio CI run #81 completed successfully on <code>main</code> for merge commit <code>56f6d50</code>. The Node.js 20 check passed.</p>
 <p class="test-caveat">This validates the portfolio repository's configured checks. It does not represent automated test coverage of ChatTBM's application.</p>
 </article>
 <article class="test-case">
 <div class="test-case-top"><span class="test-id">WEB-PUB-001 · Publishing</span><span class="test-status passed">Deployment succeeded</span></div>
 <h3>GitHub Pages deployment after merge</h3>
 <p class="test-purpose">Confirm that the updated portfolio is published from the merged main-branch commit.</p>
-<div class="test-meta"><span><b>Environment</b> GitHub Pages</span><span><b>Type</b> Deployment verification</span><span><b>Evidence</b> Pages build and deployment workflow run #45</span></div>
+<div class="test-meta"><span><b>Environment</b> GitHub Pages</span><span><b>Type</b> Deployment verification</span><span><b>Evidence</b> Pages build and deployment workflow run #47</span></div>
 <p class="test-result"><b>Expected:</b> The Pages build and deployment workflow completes successfully for the merged commit.</p>
-<p class="test-result"><b>Observed:</b> GitHub Pages build and deployment run #45 completed successfully for commit <code>7230cdc</code>.</p>
+<p class="test-result"><b>Observed:</b> GitHub Pages build and deployment run #47 completed successfully for commit <code>56f6d50</code>.</p>
 <p class="test-caveat">A successful deployment workflow confirms the publishing job completed. A separate browser review is still needed to assess the live page's visual layout and navigation.</p>
 </article>
 </div>
@@ -114,7 +114,7 @@
 <section class="plan-method"><div class="section-kicker">Defect reporting standard</div><h2>Minimum information for a useful defect report</h2>
 <div class="defect-grid"><article><h3>Identify</h3><p>Unique ID, concise title, affected feature, environment and date observed.</p></article><article><h3>Reproduce</h3><p>Preconditions, test data category, numbered steps and reproducibility notes. Never include passwords, tokens or private user data.</p></article><article><h3>Compare</h3><p>Expected result, actual result, impact observed and supporting sanitised evidence.</p></article><article><h3>Track</h3><p>Current status, owner or responsible team, retest result, regression checks and closure evidence.</p></article></div>
 <p class="muted">Priority and severity should be assigned only after the impact, affected workflow and likelihood are assessed. No severity is invented for the findings documented here.</p>
-<div class="plan-actions"><a class="button" href="./qa-bug-report.html">View sample defect report</a><a class="button secondary" href="./qa-case-studies.html">Read investigation case studies</a><a class="button secondary" href="./resume.html">View professional CV</a><a class="button secondary" href="./">Back to portfolio</a></div>
+<div class="plan-actions"><a class="button" href="./qa-test-execution.html">View test execution report</a><a class="button secondary" href="./qa-bug-report.html">View sample defect report</a><a class="button secondary" href="./qa-case-studies.html">Read investigation case studies</a><a class="button secondary" href="./resume.html">View professional CV</a><a class="button secondary" href="./">Back to portfolio</a></div>
 </section>
 </section>
 </main>
