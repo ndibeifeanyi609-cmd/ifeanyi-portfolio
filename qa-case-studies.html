@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Project-based software testing and QA case studies by Ifeanyi Ndibe, using ChatTBM staging investigations.">
+<meta name="theme-color" content="#080b12"><title>QA Case Studies | Ifeanyi Ndibe</title>
+<link rel="stylesheet" href="src/style.css"><link rel="stylesheet" href="src/qa-case-studies.css">
+</head>
+<body class="case-page">
+<a class="skip-link" href="#case-content">Skip to case studies</a>
+<header><div class="container navbar"><a class="brand" href="./">IFEANYI NDIBE</a><nav><a href="./">Portfolio</a><a href="./resume.html">Professional CV</a></nav></div></header>
+<main id="case-content">
+<section class="case-hero"><div class="container">
+<div class="section-kicker">Software testing &amp; quality assurance</div>
+<h1>QA case studies from practical product work.</h1>
+<p class="muted">These examples document investigations carried out while building and validating ChatTBM in a private staging environment. They distinguish confirmed outcomes from issues that were identified but not yet resolved.</p>
+<div class="case-tags"><span>Project-based experience</span><span>Private staging only</span><span>ChatTBM</span></div>
+</div></section>
+<section class="container case-list">
+<article class="case-card">
+<div class="case-index">CASE 01 · AUTHENTICATION</div><h2>Google OAuth sign-in investigation</h2>
+<div class="case-grid">
+<div><h3>Context</h3><p>Google sign-in in the ChatTBM staging environment was returning an authentication error.</p></div>
+<div><h3>Investigation</h3><p>Reviewed the OAuth client configuration and redirect URI settings. The client secret was found to be invalid and was updated.</p></div>
+<div><h3>Observed result</h3><p>After the credential correction, Google OAuth sign-in succeeded in staging.</p></div>
+<div><h3>QA learning</h3><p>Authentication testing must check both identity-provider credentials and the exact callback configuration used by the active environment.</p></div>
+</div><p class="case-status"><strong>Outcome:</strong> Sign-in success confirmed after configuration correction.</p>
+</article>
+<article class="case-card">
+<div class="case-index">CASE 02 · DATABASE VALIDATION</div><h2>Staging schema inventory investigation</h2>
+<div class="case-grid">
+<div><h3>Context</h3><p>A staging schema verification check was expected to confirm that required application tables were present.</p></div>
+<div><h3>Investigation</h3><p>Reviewed a read-only diagnostic report showing the database identity, active role, read-only status and table inventory for the isolated staging copy.</p></div>
+<div><h3>Observed result</h3><p>The report showed nine tables, while expected migration tables for password-reset tokens and authentication rate limits were absent.</p></div>
+<div><h3>QA learning</h3><p>A successful database connection does not prove that the application schema is complete. Schema checks must compare actual tables with migration expectations.</p></div>
+</div><p class="case-status"><strong>Outcome:</strong> Missing expected tables identified; this was recorded as an outstanding schema issue, not a pass.</p>
+</article>
+<article class="case-card">
+<div class="case-index">CASE 03 · ENVIRONMENT &amp; SECURITY BOUNDARIES</div><h2>TLS and read-only staging connection checks</h2>
+<div class="case-grid">
+<div><h3>Context</h3><p>Staging database diagnostics encountered connection and target-validation failures.</p></div>
+<div><h3>Investigation</h3><p>Reviewed the explicit TLS requirement, the staging connection configuration, the approved isolated copy database and the intended read-only login.</p></div>
+<div><h3>Observed result</h3><p>The connection configuration was updated to require SSL. Later preflight checks also required the approved copy database, read-only credentials and the expected SSL setting to be explicit.</p></div>
+<div><h3>QA learning</h3><p>Environment validation should verify both connectivity and the identity/permissions of the target. A diagnostic must not be treated as safe merely because it can connect.</p></div>
+</div><p class="case-status"><strong>Outcome:</strong> TLS and target-validation requirements were identified and incorporated into the checks. Do not interpret this as a claim that every staging preflight passed.</p>
+</article>
+<article class="case-card">
+<div class="case-index">CASE 04 · USER FEEDBACK</div><h2>Private staging tester feedback</h2>
+<div class="case-grid">
+<div><h3>Context</h3><p>ChatTBM was shared with a small group for private staging tests.</p></div>
+<div><h3>Approach</h3><p>Collected feedback from five testers about their experience using the product and the friction they encountered.</p></div>
+<div><h3>Use of findings</h3><p>Feedback was used to identify usability concerns and inform product improvements during development.</p></div>
+<div><h3>QA learning</h3><p>Real-user feedback complements technical checks by revealing confusing workflows and experience issues that may not appear in backend diagnostics.</p></div>
+</div><p class="case-status"><strong>Outcome:</strong> Five private testers contributed feedback. No unsupported pass rate or defect count is claimed.</p>
+</article>
+</section>
+<section class="case-method"><div class="container">
+<div class="section-kicker">Working method</div><h2>How I document a test investigation</h2>
+<ol><li>Define the expected behaviour and the environment being checked.</li><li>Record the steps, configuration and evidence relevant to the issue.</li><li>Compare the observed result with the expected result.</li><li>State clearly whether the check passed, failed or remains unresolved.</li><li>Retest after a change and check related workflows where appropriate.</li></ol>
+<p class="muted">These are project-based examples from ChatTBM's staging work. They do not represent formal QA employment, a production release, or certification.</p>
+<a class="button" href="./resume.html">View professional CV</a> <a class="button secondary" href="./">Back to portfolio</a>
+</div></section>
+</main>
+<footer><div class="container footer-content"><span>© <span id="year"></span> Ifeanyi Ndibe</span><span>Project-based QA evidence · ChatTBM staging</span></div></footer>
+<script>const year=document.querySelector("#year");if(year)year.textContent=new Date().getFullYear();</script>
+</body></html>
