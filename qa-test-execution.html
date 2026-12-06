@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Evidence-based QA test execution report for selected ChatTBM staging investigations and portfolio verification by Ifeanyi Ndibe.">
+<meta name="theme-color" content="#080b12"><title>QA Test Execution Report | Ifeanyi Ndibe</title>
+<link rel="stylesheet" href="src/style.css"><link rel="stylesheet" href="src/qa-test-plan.css">
+</head>
+<body class="test-plan-page">
+<a class="skip-link" href="#execution-content">Skip to execution report</a>
+<header><div class="container navbar"><a class="brand" href="./">IFEANYI NDIBE</a><nav class="plan-nav"><a href="./">Portfolio</a><a href="./qa-case-studies.html">QA case studies</a><a href="./qa-test-plan.html">Test design</a><a href="./qa-bug-report.html">Defect report</a><a href="./resume.html">Professional CV</a></nav></div></header>
+<main id="execution-content">
+<section class="plan-hero"><div class="container">
+<div class="section-kicker">Software testing &amp; quality assurance</div>
+<h1>QA test execution report.</h1>
+<p class="muted">A concise execution summary of selected checks and investigations carried out during ChatTBM private staging work, together with the portfolio's own CI and publishing verification.</p>
+<div class="plan-tags"><span>Evidence snapshot: 6 December 2026</span><span>Project-based QA evidence</span><span>ChatTBM remains in staging</span></div>
+</div></section>
+<section class="container plan-content">
+<div class="plan-notice"><strong>Important scope note</strong><p>This report summarises recorded evidence; it does not claim a new test run. Successful diagnostic, application and publishing outcomes are kept distinct. A protective preflight refusal is not a passed connection test. Proposed follow-up checks remain unexecuted until authorised remediation and an approved staging test window are available.</p></div>
+<div class="plan-section-heading"><div class="section-kicker">Execution overview</div><h2>Recorded outcomes</h2></div>
+<div class="plan-summary">
+<article><strong>2</strong><span>Successful application or diagnostic outcomes: OAuth retest and read-only identity inspection</span></article>
+<article><strong>1</strong><span>Failed schema completeness check with an open finding</span></article>
+<article><strong>1</strong><span>Preflight verification blocked safely; not cleared</span></article>
+<article><strong>2</strong><span>Portfolio CI and Pages publishing checks passed</span></article>
+</div>
+<div class="plan-section-heading"><div class="section-kicker">Test execution details</div><h2>Case-by-case status</h2></div>
+<div class="test-case-list">
+<article class="test-case"><div class="test-case-top"><span class="test-id">AUTH-001 · Authentication</span><span class="test-status passed">Passed on retest</span></div><h3>Google OAuth sign-in</h3><p class="test-result"><b>Expected:</b> Complete Google sign-in and return to the staging application.</p><p class="test-result"><b>Actual:</b> Initial attempt returned <code>401 invalid_client</code>. After an authorised correction to the client secret configuration, Google sign-in succeeded in staging.</p><p class="test-caveat">The pass applies only to the recorded post-correction retest.</p></article>
+<article class="test-case"><div class="test-case-top"><span class="test-id">DB-001 · Database schema</span><span class="test-status failed">Failed · Finding open</span></div><h3>Expected migration tables</h3><p class="test-result"><b>Expected:</b> The inspected isolated staging copy includes <code>chattbm_password_reset_tokens</code> and <code>chattbm_auth_rate_limits</code>.</p><p class="test-result"><b>Actual:</b> The recorded inventory contained nine application tables and neither expected table was present.</p><p class="test-caveat">Schema completeness remains unresolved. No remediation or retest is claimed.</p></article>
+<article class="test-case"><div class="test-case-top"><span class="test-id">DB-002 · Access control</span><span class="test-status passed">Diagnostic confirmed</span></div><h3>Read-only database identity and role inspection</h3><p class="test-result"><b>Actual:</b> A separate successful diagnostic identified database <code>chattbm_staging_isolated_ahbd</code>, login role <code>staging_readonly</code>, active role <code>chattbm_staging_isolated_user</code> and <code>readOnly: true</code>.</p><p class="test-caveat">This is a separate diagnostic result. It does not prove the later preflight passed against the same approved target.</p></article>
+<article class="test-case"><div class="test-case-top"><span class="test-id">TLS-001 · Connection and preflight</span><span class="test-status blocked">Blocked · Preflight not cleared</span></div><h3>TLS requirement and approved-target guard</h3><p class="test-result"><b>Expected:</b> Preflight proceeds only when the approved isolated target, designated read-only login and explicit TLS requirement are verified.</p><p class="test-result"><b>Actual:</b> An initial TLS handshake failed. After TLS was made explicit with <code>sslmode=require</code> and the missing copy-read-only secret was supplied, preflight refused an unexpected target.</p><p class="test-caveat">The refusal is a protective outcome. A rerun must verify all conditions against the same approved isolated copy before this check can be cleared.</p></article>
+<article class="test-case"><div class="test-case-top"><span class="test-id">UAT-001 · User feedback</span><span class="test-status observed">Qualitative feedback collected</span></div><h3>Private tester content-creation workflow feedback</h3><p class="test-result"><b>Actual:</b> Five private testers contributed feedback. Themes included difficulty generating ideas, writing scripts, time spent editing and AI output that can sound generic.</p><p class="test-caveat">Qualitative feedback only; it is not a statistically representative result or a quantified usability score.</p></article>
+<article class="test-case"><div class="test-case-top"><span class="test-id">WEB-CI-001 · Portfolio regression</span><span class="test-status passed">Passed</span></div><h3>Portfolio CI on Node.js 20</h3><p class="test-result"><b>Actual:</b> Portfolio CI run #81 completed successfully on <code>main</code> for commit <code>56f6d50</code>.</p><p class="test-caveat">This validates the portfolio's configured checks, not ChatTBM application test coverage.</p></article>
+<article class="test-case"><div class="test-case-top"><span class="test-id">WEB-PUB-001 · Publishing</span><span class="test-status passed">Deployment succeeded</span></div><h3>GitHub Pages deployment</h3><p class="test-result"><b>Actual:</b> Pages deployment run #47 completed successfully for commit <code>56f6d50</code>.</p><p class="test-caveat">A successful workflow confirms publishing completed; it does not replace a separate browser-based visual and navigation review.</p></article>
+</div>
+<div class="plan-section-heading"><div class="section-kicker">Not executed</div><h2>Follow-up checks awaiting prerequisites</h2></div>
+<div class="test-case-list">
+<article class="test-case proposed"><div class="test-case-top"><span class="test-id">AUTH-002 · Password reset</span><span class="test-status planned">Not executed</span></div><h3>Password-reset workflow</h3><p class="test-result">Execute only after an authorised maintainer confirms the required table and feature are available in approved staging. Then test valid, expired, invalid and already-used reset links with controlled test accounts.</p></article>
+<article class="test-case proposed"><div class="test-case-top"><span class="test-id">AUTH-003 · Rate limiting</span><span class="test-status planned">Not executed</span></div><h3>Authentication rate-limit behaviour</h3><p class="test-result">Execute only after the migration and feature are confirmed available, the policy is documented and an authorised staging test window is approved. Use controlled low-volume checks only.</p></article>
+</div>
+<section class="plan-method"><div class="section-kicker">Traceability</div><h2>Related QA documentation</h2><div class="plan-actions"><a class="button" href="./qa-test-plan.html">QA test design</a><a class="button secondary" href="./qa-bug-report.html">Sample defect report</a><a class="button secondary" href="./qa-case-studies.html">QA case studies</a><a class="button secondary" href="./">Back to portfolio</a></div></section>
+</section></main>
+<footer><div class="container footer-content"><span>© <span id="year"></span> Ifeanyi Ndibe</span><span>QA execution report · Evidence-based status</span></div></footer>
+<script>const year=document.querySelector("#year");if(year)year.textContent=new Date().getFullYear();</script>
+</body></html>
