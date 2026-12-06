@@ -96,4 +96,14 @@ test("QA case studies document investigation steps, expected and actual results"
   }
   assert.ok(caseStudies.includes("this does not mean every preflight passed"));
   assert.ok(caseStudies.includes("not presented as statistically representative results"));
+  for (const phrase of [
+    "TLS handshake",
+    "STAGING_COPY_READONLY_DATABASE_URL",
+    "chattbm_staging_isolated_ahbd",
+    "staging_readonly",
+    "readOnly: true",
+    "both complete against the same approved isolated copy"
+  ]) {
+    assert.ok(caseStudies.includes(phrase), `Missing TLS investigation detail: ${phrase}`);
+  }
 });
