@@ -1,0 +1,38 @@
+name: Python Security QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-security:
+    name: Python security and quality checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python development dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Run Bandit security scan
+        run: >-
+          python -m bandit -c .bandit -r
+          python-tests python-api-testing python-db-testing
+          python-file-testing python-data-processing
+
+      - name: Audit Python dependencies
+        run: python -m pip_audit -r requirements-dev.txt
+
+      - name: Run Ruff checks
+        run: >-
+          python -m ruff check
+          python-tests python-api-testing python-db-testing
+          python-file-testing python-data-processing

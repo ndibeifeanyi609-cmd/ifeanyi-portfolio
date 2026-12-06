@@ -28,8 +28,10 @@ def summarize_sales_csv(path):
                 raise ValueError(f"Row {row_number}: category is required")
             try:
                 amount = Decimal(raw_amount)
-            except (InvalidOperation, ValueError):
-                raise ValueError(f"Row {row_number}: amount must be a valid number")
+            except (InvalidOperation, ValueError) as err:
+                raise ValueError(
+                    f"Row {row_number}: amount must be a valid number"
+                ) from err
             if not amount.is_finite() or amount < 0:
                 raise ValueError(f"Row {row_number}: amount must be a finite non-negative number")
 

@@ -42,7 +42,16 @@ def test_invalid_name_is_rejected(valid_record, name):
 
 @pytest.mark.parametrize(
     "email",
-    ["", "plain-address", "missing-domain@", "@missing-name.test", "two@@example.test", "has space@example.test", None, 123],
+    [
+        "",
+        "plain-address",
+        "missing-domain@",
+        "@missing-name.test",
+        "two@@example.test",
+        "has space@example.test",
+        None,
+        123,
+    ],
 )
 def test_invalid_email_is_rejected(valid_record, email):
     valid_record["email"] = email

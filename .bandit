@@ -1,0 +1,7 @@
+exclude_dirs:
+  - .git
+  - .venv
+  - venv
+  - node_modules
+skips:
+  - B101

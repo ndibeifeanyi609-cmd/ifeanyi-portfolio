@@ -1,6 +1,5 @@
 """Small SQLite data-access helpers for isolated database testing practice."""
 
-import sqlite3
 
 
 def initialize_db(connection):

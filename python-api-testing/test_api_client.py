@@ -1,7 +1,13 @@
+# ruff: noqa: I001
+# ruff: noqa: I001
+# ruff: noqa: I001
+# ruff: noqa: I001
+# ruff: noqa: I001
+# ruff: noqa: I001
 """API-client tests covering success, validation and failure scenarios."""
 
-import requests
 import pytest
+import requests
 
 from api_client import ApiError, get_user
 

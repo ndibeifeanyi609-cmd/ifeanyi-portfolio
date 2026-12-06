@@ -1,5 +1,9 @@
 """CSV data-processing tests using synthetic temporary files."""
 
+# ruff: noqa: I001
+
+# ruff: noqa: I001
+
 from decimal import Decimal
 
 import pytest

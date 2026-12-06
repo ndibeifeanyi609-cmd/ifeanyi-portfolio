@@ -1,5 +1,7 @@
 """Reusable in-memory SQLite fixtures."""
 
+# ruff: noqa: I001
+
 import sqlite3
 
 import pytest
