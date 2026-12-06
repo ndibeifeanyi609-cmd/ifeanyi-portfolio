@@ -113,3 +113,29 @@ def test_get_user_removes_trailing_slash_from_base_url(
     result = get_user(f"{api_base_url}/", 7)
 
     assert result == valid_user
+
+
+@pytest.mark.parametrize(
+    ("field", "bad_value", "message"),
+    [
+        ("id", True, "id must be an integer"),
+        ("email", "   ", "email must be a valid-looking email"),
+    ],
+)
+def test_get_user_rejects_boolean_ids_and_blank_emails(
+    api_mock, api_base_url, valid_user, field, bad_value, message
+):
+    payload = {**valid_user, field: bad_value}
+    api_mock.get(f"{api_base_url}/users/7", json=payload, status_code=200)
+
+    with pytest.raises(ApiError, match=message):
+        get_user(api_base_url, 7)
+
+
+def test_get_user_preserves_additional_response_fields(
+    api_mock, api_base_url, valid_user
+):
+    payload = {**valid_user, "role": "tester", "active": True}
+    api_mock.get(f"{api_base_url}/users/7", json=payload, status_code=200)
+
+    assert get_user(api_base_url, 7) == payload
