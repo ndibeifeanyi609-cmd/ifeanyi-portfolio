@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A project-based QA defect report documenting an observed ChatTBM staging schema finding by Ifeanyi Ndibe.">
+<meta name="theme-color" content="#080b12"><title>QA Defect Report | Ifeanyi Ndibe</title>
+<link rel="stylesheet" href="src/style.css"><link rel="stylesheet" href="src/qa-test-plan.css">
+</head>
+<body class="test-plan-page">
+<a class="skip-link" href="#defect-content">Skip to defect report</a>
+<header><div class="container navbar"><a class="brand" href="./">IFEANYI NDIBE</a><nav class="plan-nav"><a href="./">Portfolio</a><a href="./qa-case-studies.html">QA case studies</a><a href="./qa-test-plan.html">QA test design</a><a href="./resume.html">Professional CV</a></nav></div></header>
+<main id="defect-content">
+<section class="plan-hero"><div class="container">
+<div class="section-kicker">Software testing &amp; quality assurance</div>
+<h1>Sample QA defect report.</h1>
+<p class="muted">A structured defect record based on an observed finding in ChatTBM's private staging database investigation. This is project-based evidence, not a production incident or a claim that remediation has been completed.</p>
+<div class="plan-tags"><span>Observed staging finding</span><span>Read-only investigation</span><span>Open · Not retested</span></div>
+</div></section>
+<section class="container plan-content">
+<div class="plan-notice"><strong>Evidence boundary</strong><p>The report below records what the read-only diagnostic showed. No database changes were made as part of this investigation, no production environment was involved, and no post-remediation retest is claimed. The finding remains open.</p></div>
+<div class="plan-section-heading"><div class="section-kicker">Defect record</div><h2>DB-DEF-001 · Expected application tables absent from isolated staging copy</h2></div>
+<article class="test-case">
+<div class="test-case-top"><span class="test-id">DB-DEF-001 · DATABASE / SCHEMA</span><span class="test-status failed">Open · Unresolved</span></div>
+<h3>Two expected migration tables were not present in the inspected application table inventory</h3>
+<div class="test-meta">
+<span><b>Project</b> ChatTBM</span><span><b>Environment</b> Isolated private staging copy</span><span><b>Test method</b> Read-only schema inventory</span><span><b>Reproducibility</b> Observed in recorded diagnostic</span>
+</div>
+<h4>Summary</h4>
+<p class="test-result">A read-only inspection of the isolated staging copy reported nine application tables. The expected <code>chattbm_password_reset_tokens</code> and <code>chattbm_auth_rate_limits</code> tables were absent from that reported inventory.</p>
+<h4>Preconditions</h4>
+<ul><li>Use only the approved isolated staging copy.</li><li>Use the designated read-only diagnostic login with TLS required.</li><li>Do not use production credentials or a write-capable database role.</li></ul>
+<h4>Steps to reproduce</h4>
+<ol><li>Connect to the approved isolated staging copy using the designated read-only diagnostic configuration.</li><li>Confirm the reported database identity, active role and read-only status before inspecting schema information.</li><li>Collect the application table inventory using the approved read-only diagnostic.</li><li>Compare the inventory with the expected migration outputs from <code>004_password_reset_tokens.sql</code> and <code>005_auth_rate_limits.sql</code>.</li></ol>
+<h4>Expected result</h4>
+<p class="test-result">The inspected approved staging copy includes both <code>chattbm_password_reset_tokens</code> and <code>chattbm_auth_rate_limits</code> in its application table inventory, consistent with the expected migration set.</p>
+<h4>Actual result</h4>
+<p class="test-result">The recorded diagnostic reported nine application tables and did not include either expected table. Both table names were absent from the inspected inventory.</p>
+<h4>Impact and scope</h4>
+<p class="test-result">The observed schema inventory does not match the expected migration set. This may affect staging workflows that depend on password-reset token storage or authentication rate-limit tracking, but those application behaviours were not tested or established by this inventory alone. The finding is limited to the inspected staging copy; no production impact is claimed.</p>
+<h4>Severity and priority</h4>
+<p class="test-result"><b>Severity:</b> Not assigned. <b>Priority:</b> Not assigned. An authorised product/engineering owner should assess workflow impact and release requirements before assigning these values.</p>
+<h4>Evidence and status</h4>
+<div class="test-meta"><span><b>Evidence source</b> Read-only diagnostic table inventory</span><span><b>Related test case</b> DB-001</span><span><b>Related case study</b> Database schema inventory investigation</span></div>
+<p class="test-caveat">No credentials, database URLs, tokens, personal tester data or raw connection secrets are included. The diagnostic confirms the observed inventory only; it does not prove why the tables were absent.</p>
+<h4>Recommended follow-up · Not yet performed</h4>
+<ol><li>An authorised maintainer should confirm the approved staging target and migration history.</li><li>If appropriate, the maintainer should apply the required migrations through the approved deployment process. The read-only QA login must not be used for schema changes.</li><li>After the authorised change, repeat the read-only inventory against the same approved isolated copy.</li><li>Verify whether both expected tables are present and record the new evidence, database identity, active role, read-only status and timestamp.</li><li>Perform focused application-level password-reset and rate-limit checks only when the related features are confirmed available and an authorised staging test window is approved.</li></ol>
+<h4>Retest and closure</h4>
+<p class="test-result"><b>Retest status:</b> Not retested · remediation not confirmed.</p>
+<p class="test-result"><b>Closure criteria:</b> Keep this defect open until the two expected tables are confirmed in the approved staging copy after authorised remediation, and relevant follow-up checks have documented their actual outcomes.</p>
+</article>
+<section class="plan-method">
+<div class="section-kicker">Reporting standard</div><h2>What makes this defect report useful</h2>
+<div class="defect-grid"><article><h3>Reproducible</h3><p>Preconditions and numbered diagnostic steps identify how the observation was made.</p></article><article><h3>Evidence-led</h3><p>Expected and actual results are separated and tied to the recorded inventory.</p></article><article><h3>Risk-aware</h3><p>Impact is bounded to what the evidence supports; severity is not guessed.</p></article><article><h3>Traceable</h3><p>Related test case, follow-up, retest status and closure criteria are documented.</p></article></div>
+<div class="plan-actions"><a class="button" href="./qa-test-plan.html">View QA test design</a><a class="button secondary" href="./qa-case-studies.html">Read QA case studies</a><a class="button secondary" href="./">Back to portfolio</a></div>
+</section>
+</section>
+</main>
+<footer><div class="container footer-content"><span>© <span id="year"></span> Ifeanyi Ndibe</span><span>QA defect report · Project-based evidence</span></div></footer>
+<script>const year=document.querySelector("#year");if(year)year.textContent=new Date().getFullYear();</script>
+</body></html>

@@ -6,6 +6,7 @@ const html = fs.readFileSync("index.html", "utf8");
 const css = fs.readFileSync("src/style.css", "utf8");
 const script = fs.readFileSync("src/script.js", "utf8");
 const caseStudies = fs.readFileSync("qa-case-studies.html", "utf8");
+const defectReport = fs.readFileSync("qa-bug-report.html", "utf8");
 
 test("homepage has metadata, a title and responsive viewport", () => {
   assert.match(html, /<title>Ifeanyi Ndibe/);
@@ -134,4 +135,27 @@ test("QA test design page separates recorded outcomes from proposed checks", () 
   }
   assert.match(html, /qa-test-plan\.html/);
   assert.match(caseStudies, /qa-test-plan\.html/);
+});
+
+
+test("sample QA defect report is evidence-based and linked from the portfolio", () => {
+  for (const phrase of [
+    "DB-DEF-001",
+    "Open · Unresolved",
+    "chattbm_password_reset_tokens",
+    "chattbm_auth_rate_limits",
+    "Steps to reproduce",
+    "Expected result",
+    "Actual result",
+    "Severity:</b> Not assigned",
+    "Priority:</b> Not assigned",
+    "Retest status:</b> Not retested",
+    "remediation not confirmed",
+    "read-only",
+    "not a production incident"
+  ]) {
+    assert.ok(defectReport.includes(phrase), `Missing defect-report detail: ${phrase}`);
+  }
+  assert.match(html, /qa-bug-report\.html/);
+  assert.match(testPlan, /qa-bug-report\.html/);
 });
