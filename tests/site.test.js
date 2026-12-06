@@ -5,6 +5,7 @@ const fs = require("node:fs");
 const html = fs.readFileSync("index.html", "utf8");
 const css = fs.readFileSync("src/style.css", "utf8");
 const script = fs.readFileSync("src/script.js", "utf8");
+const caseStudies = fs.readFileSync("qa-case-studies.html", "utf8");
 
 test("homepage has metadata, a title and responsive viewport", () => {
   assert.match(html, /<title>Ifeanyi Ndibe/);
@@ -74,4 +75,25 @@ test("professional profile clearly prioritises QA and presents project experienc
   assert.match(html, /not represent prior formal employment as a QA engineer or technical support specialist/);
   assert.ok(css.includes(".profile-section"));
   assert.ok(css.includes(".profile-grid"));
+});
+
+
+test("QA case studies document investigation steps, expected and actual results", () => {
+  for (const id of ["oauth-investigation", "database-investigation", "tls-investigation", "tester-feedback", "ci-regression"]) {
+    assert.ok(caseStudies.includes('id="' + id + '"'), `Missing case study: ${id}`);
+  }
+  for (const phrase of [
+    "401 invalid_client",
+    "Expected result",
+    "Actual result",
+    "004_password_reset_tokens.sql",
+    "005_auth_rate_limits.sql",
+    "sslmode=require",
+    "five private testers",
+    "GitHub Actions Node.js 20 check"
+  ]) {
+    assert.ok(caseStudies.includes(phrase), `Missing investigation detail: ${phrase}`);
+  }
+  assert.ok(caseStudies.includes("this does not mean every preflight passed"));
+  assert.ok(caseStudies.includes("not presented as statistically representative results"));
 });

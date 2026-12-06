@@ -9,3 +9,16 @@
 .case-page .navbar .case-nav{position:static!important;inset:auto!important;display:flex!important;flex-direction:row!important;align-items:center;flex-wrap:wrap;gap:1rem;width:auto;min-width:0;margin:0;padding:.25rem 0 .6rem;border:0;border-radius:0;background:transparent;box-shadow:none}
 .case-page .navbar .case-nav a{display:inline-block;padding:.2rem 0;color:var(--muted);text-decoration:none}
 @media(max-width:760px){.case-page .navbar{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.6rem;padding-block:1rem}.case-page .navbar .case-nav{position:static!important;top:auto!important;right:auto!important}}
+
+/* Detailed investigation structure and evidence hierarchy */
+.case-lead{max-width:820px;margin:-.35rem 0 1.3rem;color:#c4d0e2;font-size:1rem}
+.case-grid ol,.case-grid ul{margin:.2rem 0 0;padding-left:1.2rem;color:var(--muted);font-size:.94rem}
+.case-grid li{margin:.35rem 0}
+.case-evidence{margin-top:1.25rem;padding:1rem 1.1rem;border:1px solid #293b5a;border-radius:13px;background:#0c1422}
+.case-evidence h3{margin:0 0 .5rem;color:#dce7fb;font-size:.96rem}
+.case-evidence ul{margin:.25rem 0;padding-left:1.2rem;color:var(--muted);font-size:.9rem}
+.case-evidence li{margin:.3rem 0}
+.case-evidence p{margin:.65rem 0 0;color:#9eabc0;font-size:.86rem}
+.case-card code{padding:.08rem .3rem;border:1px solid #2c3b55;border-radius:5px;background:#0a101b;color:#d8e5ff;font-size:.88em;overflow-wrap:anywhere}
+.case-card:target{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:650px){.case-lead{font-size:.94rem}.case-evidence{padding:.85rem}}
