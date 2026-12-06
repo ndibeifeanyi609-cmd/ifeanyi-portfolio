@@ -119,6 +119,19 @@
 <div class="case-evidence"><h3>Evidence reviewed</h3><ul><li>GitHub Actions Node.js 20 check status.</li><li><code>tests/site.test.js</code> assertions before and after correction.</li><li>Pull request status showing checks passed before merge.</li></ul></div>
 <p class="case-status"><strong>Conclusion:</strong> The failure was traced to outdated test expectations, corrected and followed by a passing check. This demonstrates test maintenance and regression-check investigation, not a claim of broad automated test-framework expertise.</p>
 </article>
+
+<article class="case-card" id="python-pytest">
+<div class="case-index">CASE 06 · PYTHON TEST AUTOMATION</div><h2>Python API, database and file-validation test suites</h2>
+<p class="case-lead">Built isolated Python practice projects and integrated their pytest suites into GitHub Actions using Python 3.12.</p>
+<div class="case-grid">
+<div><h3>Objective and context</h3><p>Practise repeatable automated testing across API-client behaviour, database operations, file handling and data validation without relying on live services or real user data.</p></div>
+<div><h3>Test design and implementation</h3><ol><li>Created an API-client practice suite using pytest, requests and mocked HTTP responses.</li><li>Added checks for successful and unsuccessful HTTP responses, JSON structure, malformed responses and request failures.</li><li>Created a database practice suite using a fresh in-memory SQLite database, with CRUD, uniqueness and CHECK constraints, parameterized queries and transaction rollback tests.</li><li>Created file-handling and data-validation tests using synthetic test data.</li><li>Integrated the suites into GitHub Actions alongside Node.js 20 and Python 3.12 checks.</li></ol></div>
+<div><h3>Expected result</h3><p>The automated workflow should install the declared test dependencies, execute the Python unit, API, file/data and database suites, and finish successfully when all assertions pass.</p></div>
+<div><h3>Actual result</h3><p>GitHub Actions Portfolio CI run #129 completed successfully on 6 December 2026 for commit <code>24deb38795f13bf79eb30f88bc3550a6c26e16ce</code>. The Python 3.12 setup, dependency installation and unit, API, file/data and database test steps all completed successfully.</p></div>
+</div>
+<div class="case-evidence"><h3>Evidence and scope</h3><ul><li><a href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/tree/main/python-api-testing">Python API testing source</a> — mocked HTTP responses; no live service or credentials.</li><li><a href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/tree/main/python-db-testing">Python database testing source</a> — fresh in-memory SQLite database and synthetic records; no ChatTBM or external database connection.</li><li><a href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/tree/main/python-file-testing">Python file and data validation source</a>.</li><li><a href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/actions/runs/47705153658">GitHub Actions run #129</a> — successful CI execution.</li></ul></div>
+<p class="case-status"><strong>Conclusion:</strong> The recorded Python suites passed in CI run #129. This is evidence of Python test automation practice in isolated portfolio projects; it is not a claim that these Python tests exercised ChatTBM or a production system.</p>
+</article>
 </section>
 <section class="case-method"><div class="container">
 <div class="section-kicker">Working method</div><h2>How I document a test investigation</h2>
