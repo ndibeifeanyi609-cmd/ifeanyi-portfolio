@@ -115,3 +115,14 @@ footer{padding:1.8rem 0;color:#9ba7bb;border-top:1px solid #202a3a;font-size:.88
 .qa-method li{margin:.55rem 0}
 .qa-note{margin-top:1.2rem;color:#8793a8;font-size:.88rem}
 @media(max-width:760px){.qa-summary{grid-template-columns:1fr}.qa-cases{grid-template-columns:1fr}.qa-method{grid-template-columns:1fr}}
+
+
+/* Professional career profile */
+.profile-section{background:linear-gradient(180deg,#0b111d,#080b12)}
+.profile-intro{max-width:760px}
+.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:2rem 0}
+.profile-card{padding:1.4rem;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,#111a2a,#0c1220)}
+.profile-card h3{margin:.85rem 0 .55rem;font-size:1.2rem}
+.profile-card p{color:var(--muted)}
+.profile-note{color:#98a6ba;font-size:.9rem;margin-top:1rem}
+@media(max-width:760px){.profile-grid{grid-template-columns:1fr}}
