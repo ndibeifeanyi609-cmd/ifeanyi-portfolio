@@ -1,2 +1,5 @@
-[bandit]
-exclude_dirs = [".git", ".venv", "venv", "node_modules"]
+exclude_dirs:
+  - .git
+  - .venv
+  - venv
+  - node_modules
