@@ -125,7 +125,10 @@ test("QA test design page separates recorded outcomes from proposed checks", () 
     "Expected:",
     "Observed:",
     "same approved isolated copy",
-    "No secrets, database URLs or personal tester responses"
+    "No secrets, database URLs or personal tester responses",
+    "2526f90",
+    "WEB-PUB-001",
+    "Pages build and deployment run #44"
   ]) {
     assert.ok(testPlan.includes(phrase), `Missing QA evidence boundary: ${phrase}`);
   }

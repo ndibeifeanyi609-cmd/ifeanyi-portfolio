@@ -20,7 +20,7 @@
 <div class="plan-notice"><strong>Scope and evidence boundary</strong><p>ChatTBM remains a staging project. Database diagnostics and application workflow checks are distinct. A successful read-only diagnostic does not prove that a separate preflight passed, and a protective preflight refusal is not a successful connection test. No secrets, database URLs or personal tester responses are published here.</p></div>
 <div class="plan-section-heading"><div class="section-kicker">Execution summary</div><h2>What the available evidence supports</h2></div>
 <div class="plan-summary">
-<article><strong>2</strong><span>Confirmed successful outcomes: OAuth retest and portfolio CI</span></article>
+<article><strong>3</strong><span>Confirmed successful outcomes: OAuth retest, portfolio CI and Pages deployment</span></article>
 <article><strong>1</strong><span>Confirmed schema finding: two expected tables absent</span></article>
 <article><strong>1</strong><span>Separate read-only diagnostic report confirmed</span></article>
 <article><strong>5</strong><span>Private testers contributed qualitative feedback</span></article>
@@ -82,8 +82,17 @@
 <p class="test-purpose">Verify the portfolio's source checks and automated tests after profile and QA documentation changes.</p>
 <div class="test-meta"><span><b>Environment</b> GitHub Actions</span><span><b>Type</b> Automated regression</span><span><b>Runtime</b> Node.js 20</span></div>
 <p class="test-result"><b>Expected:</b> JavaScript syntax validation and automated site tests complete successfully.</p>
-<p class="test-result"><b>Observed:</b> The latest Portfolio CI run on <code>main</code> completed successfully for commit <code>7526e4f</code>.</p>
+<p class="test-result"><b>Observed:</b> Portfolio CI run #75 completed successfully on <code>main</code> for merge commit <code>2526f90</code>. The Node.js 20 check passed.</p>
 <p class="test-caveat">This validates the portfolio repository's configured checks. It does not represent automated test coverage of ChatTBM's application.</p>
+</article>
+<article class="test-case">
+<div class="test-case-top"><span class="test-id">WEB-PUB-001 · Publishing</span><span class="test-status passed">Deployment succeeded</span></div>
+<h3>GitHub Pages deployment after merge</h3>
+<p class="test-purpose">Confirm that the updated portfolio is published from the merged main-branch commit.</p>
+<div class="test-meta"><span><b>Environment</b> GitHub Pages</span><span><b>Type</b> Deployment verification</span><span><b>Evidence</b> Pages build and deployment workflow run #44</span></div>
+<p class="test-result"><b>Expected:</b> The Pages build and deployment workflow completes successfully for the merged commit.</p>
+<p class="test-result"><b>Observed:</b> GitHub Pages build and deployment run #44 completed successfully for commit <code>2526f90</code>.</p>
+<p class="test-caveat">A successful deployment workflow confirms the publishing job completed. A separate browser review is still needed to assess the live page's visual layout and navigation.</p>
 </article>
 </div>
 <div class="plan-section-heading"><div class="section-kicker">Proposed follow-up test design</div><h2>Checks to execute after authorised remediation</h2></div>
