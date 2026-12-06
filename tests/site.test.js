@@ -95,5 +95,5 @@ test("QA case studies document investigation steps, expected and actual results"
     assert.ok(caseStudies.includes(phrase), `Missing investigation detail: ${phrase}`);
   }
   assert.ok(caseStudies.includes("this does not mean every preflight passed"));
-  assert.ok(caseStudies.includes("not statistically representative results"));
+  assert.ok(caseStudies.includes("not presented as statistically representative results"));
 });
