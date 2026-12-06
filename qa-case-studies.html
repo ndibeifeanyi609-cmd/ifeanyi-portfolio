@@ -17,41 +17,69 @@
 <div class="case-tags"><span>Project-based experience</span><span>Private staging only</span><span>ChatTBM</span></div>
 </div></section>
 <section class="container case-list">
-<article class="case-card">
+<article class="case-card" id="oauth-investigation">
 <div class="case-index">CASE 01 · AUTHENTICATION</div><h2>Google OAuth sign-in investigation</h2>
+<p class="case-lead">Investigated a staging sign-in failure that returned Google's <code>401 invalid_client</code> response.</p>
 <div class="case-grid">
-<div><h3>Context</h3><p>Google sign-in in the ChatTBM staging environment was returning an authentication error.</p></div>
-<div><h3>Investigation</h3><p>Reviewed the OAuth client configuration and redirect URI settings. The client secret was found to be invalid and was updated.</p></div>
-<div><h3>Observed result</h3><p>After the credential correction, Google OAuth sign-in succeeded in staging.</p></div>
-<div><h3>QA learning</h3><p>Authentication testing must check both identity-provider credentials and the exact callback configuration used by the active environment.</p></div>
-</div><p class="case-status"><strong>Outcome:</strong> Sign-in success confirmed after configuration correction.</p>
+<div><h3>Objective and context</h3><p>Restore and verify the configured Google sign-in flow in the private ChatTBM staging environment after authentication failed.</p></div>
+<div><h3>Investigation steps</h3><ol><li>Reproduced and recorded the staging sign-in failure.</li><li>Reviewed the Google OAuth client configuration and the redirect URI configured for staging.</li><li>Identified that the OAuth client secret was invalid.</li><li>Updated the client secret configuration and repeated the sign-in attempt.</li></ol></div>
+<div><h3>Expected result</h3><p>The configured Google account should complete authentication and return to the ChatTBM staging application without an OAuth client error.</p></div>
+<div><h3>Actual result</h3><p>Before the correction, Google returned <code>401 invalid_client</code>. After the client secret was corrected, Google sign-in succeeded in staging.</p></div>
+</div>
+<div class="case-evidence"><h3>Evidence reviewed</h3><ul><li>Observed OAuth error response during the failed attempt.</li><li>OAuth client and staging redirect configuration review.</li><li>Successful Google sign-in retest after the secret update.</li></ul><p><strong>Security note:</strong> Client secrets and other credentials are not reproduced in this case study.</p></div>
+<p class="case-status"><strong>Conclusion:</strong> The invalid client configuration was identified and corrected; successful staging sign-in was confirmed on retest.</p>
 </article>
-<article class="case-card">
-<div class="case-index">CASE 02 · DATABASE VALIDATION</div><h2>Staging schema inventory investigation</h2>
+
+<article class="case-card" id="database-investigation">
+<div class="case-index">CASE 02 · DATABASE VALIDATION</div><h2>PostgreSQL schema inventory investigation</h2>
+<p class="case-lead">Compared the isolated staging database's actual table inventory with the application's expected migration set.</p>
 <div class="case-grid">
-<div><h3>Context</h3><p>A staging schema verification check was expected to confirm that required application tables were present.</p></div>
-<div><h3>Investigation</h3><p>Ran the staging read-only schema and connection diagnostic checks. Reviewed the isolated copy's database identity, active role, read-only status and table inventory, then compared the observed schema with the expected migration files, including 004_password_reset_tokens.sql and 005_auth_rate_limits.sql.</p></div>
-<div><h3>Observed result</h3><p>The inspected copy reported nine application tables. The expected chattbm_password_reset_tokens and chattbm_auth_rate_limits tables were absent, so the schema inventory was incomplete even though the read-only connection itself was established.</p></div>
-<div><h3>QA learning</h3><p>A successful database connection does not prove that the application schema is complete. Schema checks must compare actual tables with migration expectations.</p></div>
-</div><p class="case-status"><strong>Outcome:</strong> Missing expected tables identified; this was recorded as an outstanding schema issue, not a pass.</p>
+<div><h3>Objective and context</h3><p>Verify that the approved isolated staging copy contained the application tables expected from the migration history.</p></div>
+<div><h3>Investigation steps</h3><ol><li>Connected using the designated read-only diagnostic login with TLS required.</li><li>Checked the database identity, active role and read-only status.</li><li>Collected the application table inventory.</li><li>Compared the inventory with expected migrations, including <code>004_password_reset_tokens.sql</code> and <code>005_auth_rate_limits.sql</code>.</li></ol></div>
+<div><h3>Expected result</h3><p>The isolated copy should identify itself as the approved target, use read-only access for inspection and contain the tables required by the expected migrations.</p></div>
+<div><h3>Actual result</h3><p>The inspected copy reported nine application tables and a read-only diagnostic context. The expected <code>chattbm_password_reset_tokens</code> and <code>chattbm_auth_rate_limits</code> tables were absent.</p></div>
+</div>
+<div class="case-evidence"><h3>Evidence reviewed</h3><ul><li>Read-only diagnostic report showing database identity and role information.</li><li>Reported table inventory for the isolated copy.</li><li>Expected migration filenames used for comparison.</li></ul></div>
+<p class="case-status"><strong>Conclusion:</strong> The connection and read-only inspection were confirmed, but the schema inventory was incomplete. The two missing tables were recorded as outstanding findings, not as a passed schema check.</p>
 </article>
-<article class="case-card">
+
+<article class="case-card" id="tls-investigation">
 <div class="case-index">CASE 03 · ENVIRONMENT &amp; SECURITY BOUNDARIES</div><h2>TLS and read-only staging connection checks</h2>
+<p class="case-lead">Investigated secure database connectivity and checks designed to prevent diagnostics from targeting an unapproved database.</p>
 <div class="case-grid">
-<div><h3>Context</h3><p>Staging database diagnostics encountered connection and target-validation failures.</p></div>
-<div><h3>Investigation</h3><p>Investigated a TLS handshake/configuration failure and checked the explicit SSL requirement, staging connection string, approved isolated copy database and intended read-only login. The connection setting was updated to require SSL (sslmode=require).</p></div>
-<div><h3>Observed result</h3><p>After SSL was made explicit, later preflight checks exposed additional configuration problems: a missing copy read-only database secret and an unexpected database target. The checks were designed to reject anything other than the approved isolated copy, read-only login and required SSL setting. A separate read-only diagnostic subsequently confirmed the isolated copy identity and read-only access, while the schema gap remained recorded.</p></div>
-<div><h3>QA learning</h3><p>Environment validation should verify both connectivity and the identity/permissions of the target. A diagnostic must not be treated as safe merely because it can connect.</p></div>
-</div><p class="case-status"><strong>Outcome:</strong> TLS, database-target and permission requirements were investigated and enforced by the diagnostic/preflight checks. Some preflight attempts correctly failed on missing or unexpected configuration; this is not presented as an all-green test run.</p>
+<div><h3>Objective and context</h3><p>Establish that staging diagnostics use an explicitly encrypted connection, the approved isolated copy and read-only credentials.</p></div>
+<div><h3>Investigation steps</h3><ol><li>Investigated a TLS handshake/configuration failure.</li><li>Reviewed the connection configuration and made SSL explicit with <code>sslmode=require</code>.</li><li>Checked the required copy read-only database secret and expected target identity.</li><li>Reviewed preflight failures when the secret was missing or the target was unexpected.</li><li>Used a separate read-only diagnostic to inspect the isolated copy identity and access mode.</li></ol></div>
+<div><h3>Expected result</h3><p>Preflight should proceed only when the approved isolated copy, intended read-only login and explicit TLS requirement are all present and validated.</p></div>
+<div><h3>Actual result</h3><p>Some preflight attempts correctly stopped because the copy read-only secret was missing or the database target was unexpected. A separate read-only diagnostic later confirmed the isolated copy identity and read-only access. The schema gaps remained outstanding.</p></div>
+</div>
+<div class="case-evidence"><h3>Evidence reviewed</h3><ul><li>Connection diagnostic output and explicit SSL requirement.</li><li>Preflight messages for missing secret and unexpected target.</li><li>Read-only diagnostic report for the isolated copy.</li></ul></div>
+<p class="case-status"><strong>Conclusion:</strong> The checks exposed unsafe or incomplete configuration and rejected those preflight attempts. The separate read-only inspection confirmed the intended database identity and access mode; this does not mean every preflight passed.</p>
 </article>
-<article class="case-card">
+
+<article class="case-card" id="tester-feedback">
 <div class="case-index">CASE 04 · USER FEEDBACK</div><h2>Private staging tester feedback</h2>
+<p class="case-lead">Used feedback from five private testers to understand friction in real content-creation workflows.</p>
 <div class="case-grid">
-<div><h3>Context</h3><p>ChatTBM was shared with a small group for private staging tests.</p></div>
-<div><h3>Approach</h3><p>Collected feedback from five testers about their experience using the product and the friction they encountered.</p></div>
-<div><h3>Use of findings</h3><p>Feedback was used to identify usability concerns and inform product improvements during development.</p></div>
-<div><h3>QA learning</h3><p>Real-user feedback complements technical checks by revealing confusing workflows and experience issues that may not appear in backend diagnostics.</p></div>
-</div><p class="case-status"><strong>Outcome:</strong> Five private testers contributed feedback. No unsupported pass rate or defect count is claimed.</p>
+<div><h3>Objective and context</h3><p>Understand how prospective users create content, which tools they use and where they experience friction while evaluating ChatTBM.</p></div>
+<div><h3>Investigation steps</h3><ol><li>Shared the staging product with five private testers.</li><li>Asked about their content-creation process and tools, including tools such as CapCut, Canva and ChatGPT.</li><li>Collected feedback about idea generation, script writing, editing time and the quality of AI-generated content.</li><li>Reviewed the feedback themes to identify usability and product-improvement opportunities.</li></ol></div>
+<div><h3>Expected result</h3><p>Collect specific user observations that help identify workflow friction and areas where the product experience may need improvement.</p></div>
+<div><h3>Actual result</h3><p>Feedback covered difficulty generating ideas, writing scripts, time spent editing and frustration with AI output that can sound generic. These are qualitative themes; no numerical satisfaction score or defect rate was calculated.</p></div>
+</div>
+<div class="case-evidence"><h3>Evidence reviewed</h3><ul><li>Private tester responses and customer-research questions.</li><li>Reported tools and content-creation challenges.</li><li>Qualitative themes used to guide product discussions.</li></ul></div>
+<p class="case-status"><strong>Conclusion:</strong> Five testers contributed qualitative feedback. The findings helped surface user-experience concerns; they are not presented as statistically representative results.</p>
+</article>
+
+<article class="case-card" id="ci-regression">
+<div class="case-index">CASE 05 · AUTOMATED REGRESSION CHECK</div><h2>GitHub Actions profile regression test</h2>
+<p class="case-lead">A Node.js 20 check caught outdated assertions after the portfolio's career direction was updated.</p>
+<div class="case-grid">
+<div><h3>Objective and context</h3><p>Verify that the portfolio's automated site tests remained aligned with the updated professional profile and its honest project-based experience wording.</p></div>
+<div><h3>Investigation steps</h3><ol><li>Reviewed the failed GitHub Actions check for the portfolio pull request.</li><li>Inspected the site test and found assertions that still expected the old Junior Software Developer positioning and old profile disclaimer.</li><li>Updated the assertions to expect Technical Support and the revised project-based disclaimer.</li><li>Committed the test update and checked the pull request status again.</li></ol></div>
+<div><h3>Expected result</h3><p>The automated profile test should validate the current QA-first positioning, secondary Technical Support direction and accurate experience disclaimer.</p></div>
+<div><h3>Actual result</h3><p>The earlier check failed because the test expectations were stale. After the test assertions were updated, GitHub showed the checks passing and the pull request became ready to merge.</p></div>
+</div>
+<div class="case-evidence"><h3>Evidence reviewed</h3><ul><li>GitHub Actions Node.js 20 check status.</li><li><code>tests/site.test.js</code> assertions before and after correction.</li><li>Pull request status showing checks passed before merge.</li></ul></div>
+<p class="case-status"><strong>Conclusion:</strong> The failure was traced to outdated test expectations, corrected and followed by a passing check. This demonstrates test maintenance and regression-check investigation, not a claim of broad automated test-framework expertise.</p>
 </article>
 </section>
 <section class="case-method"><div class="container">
