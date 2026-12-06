@@ -68,9 +68,10 @@ test("professional profile clearly prioritises QA and presents project experienc
   assert.match(html, /<section id="profile" class="profile-section">/);
   assert.match(html, /Software Testing &amp; QA/);
   assert.match(html, /Junior QA Tester/);
-  assert.match(html, /Junior Software Developer/);
+  assert.match(html, /Technical Support/);
+  assert.match(html, /Junior Technical Support Specialist/);
   assert.match(html, /developers, QA testers and designers/);
-  assert.match(html, /not represent prior formal employment as a QA engineer or software developer/);
+  assert.match(html, /not represent prior formal employment as a QA engineer or technical support specialist/);
   assert.ok(css.includes(".profile-section"));
   assert.ok(css.includes(".profile-grid"));
 });

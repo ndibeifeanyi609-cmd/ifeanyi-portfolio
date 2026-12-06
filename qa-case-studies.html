@@ -30,8 +30,8 @@
 <div class="case-index">CASE 02 · DATABASE VALIDATION</div><h2>Staging schema inventory investigation</h2>
 <div class="case-grid">
 <div><h3>Context</h3><p>A staging schema verification check was expected to confirm that required application tables were present.</p></div>
-<div><h3>Investigation</h3><p>Reviewed a read-only diagnostic report showing the database identity, active role, read-only status and table inventory for the isolated staging copy.</p></div>
-<div><h3>Observed result</h3><p>The report showed nine tables, while expected migration tables for password-reset tokens and authentication rate limits were absent.</p></div>
+<div><h3>Investigation</h3><p>Ran the staging read-only schema and connection diagnostic checks. Reviewed the isolated copy's database identity, active role, read-only status and table inventory, then compared the observed schema with the expected migration files, including 004_password_reset_tokens.sql and 005_auth_rate_limits.sql.</p></div>
+<div><h3>Observed result</h3><p>The inspected copy reported nine application tables. The expected chattbm_password_reset_tokens and chattbm_auth_rate_limits tables were absent, so the schema inventory was incomplete even though the read-only connection itself was established.</p></div>
 <div><h3>QA learning</h3><p>A successful database connection does not prove that the application schema is complete. Schema checks must compare actual tables with migration expectations.</p></div>
 </div><p class="case-status"><strong>Outcome:</strong> Missing expected tables identified; this was recorded as an outstanding schema issue, not a pass.</p>
 </article>
@@ -39,10 +39,10 @@
 <div class="case-index">CASE 03 · ENVIRONMENT &amp; SECURITY BOUNDARIES</div><h2>TLS and read-only staging connection checks</h2>
 <div class="case-grid">
 <div><h3>Context</h3><p>Staging database diagnostics encountered connection and target-validation failures.</p></div>
-<div><h3>Investigation</h3><p>Reviewed the explicit TLS requirement, the staging connection configuration, the approved isolated copy database and the intended read-only login.</p></div>
-<div><h3>Observed result</h3><p>The connection configuration was updated to require SSL. Later preflight checks also required the approved copy database, read-only credentials and the expected SSL setting to be explicit.</p></div>
+<div><h3>Investigation</h3><p>Investigated a TLS handshake/configuration failure and checked the explicit SSL requirement, staging connection string, approved isolated copy database and intended read-only login. The connection setting was updated to require SSL (sslmode=require).</p></div>
+<div><h3>Observed result</h3><p>After SSL was made explicit, later preflight checks exposed additional configuration problems: a missing copy read-only database secret and an unexpected database target. The checks were designed to reject anything other than the approved isolated copy, read-only login and required SSL setting. A separate read-only diagnostic subsequently confirmed the isolated copy identity and read-only access, while the schema gap remained recorded.</p></div>
 <div><h3>QA learning</h3><p>Environment validation should verify both connectivity and the identity/permissions of the target. A diagnostic must not be treated as safe merely because it can connect.</p></div>
-</div><p class="case-status"><strong>Outcome:</strong> TLS and target-validation requirements were identified and incorporated into the checks. Do not interpret this as a claim that every staging preflight passed.</p>
+</div><p class="case-status"><strong>Outcome:</strong> TLS, database-target and permission requirements were investigated and enforced by the diagnostic/preflight checks. Some preflight attempts correctly failed on missing or unexpected configuration; this is not presented as an all-green test run.</p>
 </article>
 <article class="case-card">
 <div class="case-index">CASE 04 · USER FEEDBACK</div><h2>Private staging tester feedback</h2>
