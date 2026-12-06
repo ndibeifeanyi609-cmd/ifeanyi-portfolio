@@ -62,6 +62,20 @@ jobs:
           path: python-db-testing-report.html
           if-no-files-found: ignore
 
+      - name: Run combined Python coverage report
+        run: >-
+          python -m pytest -v python-tests python-api-testing python-db-testing python-file-testing
+          --cov=api_client --cov=db_client --cov=file_utils --cov=data_validation
+          --cov-report=term-missing --cov-report=html:python-coverage-html
+
+      - name: Upload Python coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-coverage-html-report
+          path: python-coverage-html/
+          if-no-files-found: ignore
+
       - name: Upload Python API test report
         if: always()
         uses: actions/upload-artifact@v4
