@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="QA test design and execution record for selected ChatTBM staging investigations by Ifeanyi Ndibe.">
+<meta name="theme-color" content="#080b12"><title>QA Test Design &amp; Evidence | Ifeanyi Ndibe</title>
+<link rel="stylesheet" href="src/style.css"><link rel="stylesheet" href="src/qa-test-plan.css">
+</head>
+<body class="test-plan-page">
+<a class="skip-link" href="#test-plan-content">Skip to test plan</a>
+<header><div class="container navbar"><a class="brand" href="./">IFEANYI NDIBE</a><nav class="plan-nav"><a href="./">Portfolio</a><a href="./qa-case-studies.html">QA case studies</a><a href="./resume.html">Professional CV</a></nav></div></header>
+<main id="test-plan-content">
+<section class="plan-hero"><div class="container">
+<div class="section-kicker">Software testing &amp; quality assurance</div>
+<h1>QA test design &amp; evidence record.</h1>
+<p class="muted">A structured view of selected test conditions drawn from ChatTBM's private staging investigations and the portfolio's own automated checks. Execution labels describe only the evidence currently recorded; proposed checks are not presented as completed tests.</p>
+<div class="plan-tags"><span>Project-based evidence</span><span>ChatTBM private staging</span><span>Node.js 20 portfolio CI</span></div>
+</div></section>
+<section class="container plan-content">
+<div class="plan-notice"><strong>Scope and evidence boundary</strong><p>ChatTBM remains a staging project. Database diagnostics and application workflow checks are distinct. A successful read-only diagnostic does not prove that a separate preflight passed, and a protective preflight refusal is not a successful connection test. No secrets, database URLs or personal tester responses are published here.</p></div>
+<div class="plan-section-heading"><div class="section-kicker">Execution summary</div><h2>What the available evidence supports</h2></div>
+<div class="plan-summary">
+<article><strong>2</strong><span>Confirmed successful outcomes: OAuth retest and portfolio CI</span></article>
+<article><strong>1</strong><span>Confirmed schema finding: two expected tables absent</span></article>
+<article><strong>1</strong><span>Separate read-only diagnostic report confirmed</span></article>
+<article><strong>5</strong><span>Private testers contributed qualitative feedback</span></article>
+</div>
+<div class="plan-section-heading"><div class="section-kicker">Recorded test cases</div><h2>Executed checks and investigation records</h2></div>
+<div class="test-case-list">
+<article class="test-case">
+<div class="test-case-top"><span class="test-id">AUTH-001 · Authentication</span><span class="test-status passed">Passed on retest</span></div>
+<h3>Google OAuth sign-in after client configuration correction</h3>
+<p class="test-purpose">Verify that a configured Google account can complete the staging sign-in flow and return to ChatTBM.</p>
+<div class="test-meta"><span><b>Environment</b> Private staging</span><span><b>Type</b> Functional retest</span><span><b>Evidence</b> OAuth failure observation and successful retest</span></div>
+<h4>Preconditions</h4><ul><li>Use the approved ChatTBM staging environment.</li><li>OAuth client and staging redirect settings are configured by an authorised maintainer.</li></ul>
+<h4>Recorded investigation steps</h4><ol><li>Reproduce and record the sign-in failure.</li><li>Review the OAuth client and staging redirect configuration without exposing credentials.</li><li>After the invalid client secret is corrected by an authorised maintainer, repeat sign-in.</li></ol>
+<p class="test-result"><b>Expected:</b> Google authentication completes and returns to the staging application without an OAuth client error.</p>
+<p class="test-result"><b>Observed:</b> The initial attempt returned <code>401 invalid_client</code>. After the client secret configuration was corrected, Google sign-in succeeded in staging.</p>
+<p class="test-caveat">Status applies to the recorded post-correction retest, not the initial failed attempt.</p>
+</article>
+<article class="test-case">
+<div class="test-case-top"><span class="test-id">DB-001 · Schema validation</span><span class="test-status failed">Finding remains open</span></div>
+<h3>Expected password-reset and authentication-rate-limit tables</h3>
+<p class="test-purpose">Compare the approved isolated staging copy's reported application table inventory with the expected migration set.</p>
+<div class="test-meta"><span><b>Environment</b> Isolated staging copy</span><span><b>Type</b> Database validation</span><span><b>Access</b> Read-only diagnostic</span></div>
+<h4>Recorded investigation steps</h4><ol><li>Connect using the designated read-only diagnostic login with TLS required.</li><li>Record database identity, active role and read-only status.</li><li>Collect the application table inventory.</li><li>Compare it with migrations <code>004_password_reset_tokens.sql</code> and <code>005_auth_rate_limits.sql</code>.</li></ol>
+<p class="test-result"><b>Expected:</b> The approved copy contains <code>chattbm_password_reset_tokens</code> and <code>chattbm_auth_rate_limits</code>.</p>
+<p class="test-result"><b>Observed:</b> The inspected copy reported nine application tables in a read-only diagnostic context. Both expected tables were absent.</p>
+<p class="test-caveat">This is a failed schema-completeness check and an outstanding finding. No remediation or post-change verification is claimed. Schema changes must be performed only by an authorised maintainer through the approved process.</p>
+</article>
+<article class="test-case">
+<div class="test-case-top"><span class="test-id">DB-002 · Access control</span><span class="test-status passed">Diagnostic confirmed</span></div>
+<h3>Read-only database identity and role inspection</h3>
+<p class="test-purpose">Check that the diagnostic session reports the intended isolated database and read-only access context.</p>
+<div class="test-meta"><span><b>Environment</b> Isolated staging copy</span><span><b>Type</b> Access / configuration check</span><span><b>Evidence</b> Successful diagnostic JSON report</span></div>
+<p class="test-result"><b>Expected:</b> The diagnostic reports the approved isolated copy, designated read-only login, active role and read-only state.</p>
+<p class="test-result"><b>Observed:</b> A separate successful report identified <code>chattbm_staging_isolated_ahbd</code>, login role <code>staging_readonly</code>, active role <code>chattbm_staging_isolated_user</code> and <code>readOnly: true</code>.</p>
+<p class="test-caveat">This report is separate from the later preflight refusal and does not establish that preflight passed or that the schema was complete.</p>
+</article>
+<article class="test-case">
+<div class="test-case-top"><span class="test-id">TLS-001 · Connection and preflight</span><span class="test-status blocked">Preflight not cleared</span></div>
+<h3>TLS requirement and approved-target guard</h3>
+<p class="test-purpose">Investigate encrypted read-only connection configuration and verify that preflight refuses an unapproved target rather than proceeding unsafely.</p>
+<div class="test-meta"><span><b>Environment</b> Staging diagnostics</span><span><b>Type</b> Environment / security boundary</span><span><b>Evidence</b> Connection and preflight outputs</span></div>
+<h4>Recorded investigation steps</h4><ol><li>Review DNS and TLS diagnostic output.</li><li>Record the initial TLS handshake failure.</li><li>Make TLS explicit with <code>sslmode=require</code>.</li><li>Review the missing copy-read-only secret finding.</li><li>After the secret was supplied, review the refusal because the target did not satisfy the approved copy, read-only login and TLS conditions.</li></ol>
+<p class="test-result"><b>Expected:</b> Preflight proceeds only when the approved isolated target, intended read-only login and explicit TLS requirement are all verified; otherwise it stops safely.</p>
+<p class="test-result"><b>Observed:</b> Initial TLS handshake failed. Preflight later refused an unexpected target. A separate read-only diagnostic succeeded, but it did not prove the preflight passed against the same approved target.</p>
+<p class="test-caveat">The refusal is a protective outcome. Keep this preflight verification open until a rerun confirms all required conditions against the same approved isolated copy.</p>
+</article>
+<article class="test-case">
+<div class="test-case-top"><span class="test-id">UAT-001 · User feedback</span><span class="test-status observed">Feedback collected</span></div>
+<h3>Private tester content-creation workflow feedback</h3>
+<p class="test-purpose">Identify reported friction in content ideation, script writing, editing time and AI-generated output quality.</p>
+<div class="test-meta"><span><b>Environment</b> Private staging</span><span><b>Type</b> Exploratory user feedback</span><span><b>Participants</b> Five private testers</span></div>
+<p class="test-result"><b>Expected:</b> Collect observations about users' workflows, tools and areas of friction.</p>
+<p class="test-result"><b>Observed:</b> Feedback themes included difficulty generating ideas, writing scripts, time spent editing and AI output that can sound generic.</p>
+<p class="test-caveat">Qualitative feedback only. It is not a statistically representative result, a quantified usability score or proof that every issue was fixed.</p>
+</article>
+<article class="test-case">
+<div class="test-case-top"><span class="test-id">WEB-CI-001 · Regression check</span><span class="test-status passed">Passed</span></div>
+<h3>Portfolio automated checks on Node.js 20</h3>
+<p class="test-purpose">Verify the portfolio's source checks and automated tests after profile and QA documentation changes.</p>
+<div class="test-meta"><span><b>Environment</b> GitHub Actions</span><span><b>Type</b> Automated regression</span><span><b>Runtime</b> Node.js 20</span></div>
+<p class="test-result"><b>Expected:</b> JavaScript syntax validation and automated site tests complete successfully.</p>
+<p class="test-result"><b>Observed:</b> The latest Portfolio CI run on <code>main</code> completed successfully for commit <code>7526e4f</code>.</p>
+<p class="test-caveat">This validates the portfolio repository's configured checks. It does not represent automated test coverage of ChatTBM's application.</p>
+</article>
+</div>
+<div class="plan-section-heading"><div class="section-kicker">Proposed follow-up test design</div><h2>Checks to execute after authorised remediation</h2></div>
+<p class="muted">The following are planned test cases only. They have not been executed and must not be reported as passed.</p>
+<div class="test-case-list">
+<article class="test-case proposed">
+<div class="test-case-top"><span class="test-id">AUTH-002 · Password reset</span><span class="test-status planned">Planned · Not run</span></div>
+<h3>Password-reset workflow</h3><p class="test-purpose">After the required table and feature are confirmed available in approved staging, verify the password-reset request and completion flow.</p>
+<h4>Proposed checks</h4><ol><li>Submit a reset request for an eligible test account.</li><li>Check the user-facing response and authorised test delivery path.</li><li>Use a valid test reset link once and verify the expected password update.</li><li>Check expired, invalid and already-used links.</li><li>Confirm sign-in with the updated test credential and record each outcome.</li></ol>
+<p class="test-caveat">Precondition: authorised maintainer confirms the migration and feature configuration. Use only controlled test accounts and approved test email delivery.</p>
+</article>
+<article class="test-case proposed">
+<div class="test-case-top"><span class="test-id">AUTH-003 · Rate limiting</span><span class="test-status planned">Planned · Not run</span></div>
+<h3>Authentication rate-limit behaviour</h3><p class="test-purpose">After the required migration and feature are available in approved staging, verify that repeated authentication attempts are handled according to the documented policy.</p>
+<h4>Proposed checks</h4><ol><li>Confirm the authorised rate-limit policy and safe test threshold with the maintainer.</li><li>Run a controlled sequence below the threshold.</li><li>Run a controlled sequence at and above the threshold.</li><li>Record response behaviour, lockout or retry guidance and any recovery behaviour.</li><li>Verify that legitimate sign-in works again under the documented recovery conditions.</li></ol>
+<p class="test-caveat">Precondition: approved staging, documented policy and authorised test window. Do not conduct high-volume or denial-of-service testing.</p>
+</article>
+</div>
+<section class="plan-method"><div class="section-kicker">Defect reporting standard</div><h2>Minimum information for a useful defect report</h2>
+<div class="defect-grid"><article><h3>Identify</h3><p>Unique ID, concise title, affected feature, environment and date observed.</p></article><article><h3>Reproduce</h3><p>Preconditions, test data category, numbered steps and reproducibility notes. Never include passwords, tokens or private user data.</p></article><article><h3>Compare</h3><p>Expected result, actual result, impact observed and supporting sanitised evidence.</p></article><article><h3>Track</h3><p>Current status, owner or responsible team, retest result, regression checks and closure evidence.</p></article></div>
+<p class="muted">Priority and severity should be assigned only after the impact, affected workflow and likelihood are assessed. No severity is invented for the findings documented here.</p>
+<div class="plan-actions"><a class="button" href="./qa-case-studies.html">Read investigation case studies</a><a class="button secondary" href="./resume.html">View professional CV</a><a class="button secondary" href="./">Back to portfolio</a></div>
+</section>
+</section>
+</main>
+<footer><div class="container footer-content"><span>© <span id="year"></span> Ifeanyi Ndibe</span><span>QA test design · Project-based evidence</span></div></footer>
+<script>const year=document.querySelector("#year");if(year)year.textContent=new Date().getFullYear();</script>
+</body></html>
