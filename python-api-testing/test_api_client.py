@@ -1,4 +1,5 @@
 # ruff: noqa: I001
+# ruff: noqa: I001
 """API-client tests covering success, validation and failure scenarios."""
 
 import pytest
