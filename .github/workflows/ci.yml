@@ -51,6 +51,9 @@ jobs:
           path: python-file-testing-report.html
           if-no-files-found: ignore
 
+      - name: Run Python CSV data-processing tests
+        run: python -m pytest -v python-data-processing
+
       - name: Run Python database tests
         run: python -m pytest -v python-db-testing --html=python-db-testing-report.html --self-contained-html
 
@@ -65,7 +68,7 @@ jobs:
       - name: Run combined Python coverage report
         run: >-
           python -m pytest -v python-tests python-api-testing python-db-testing python-file-testing
-          --cov=api_client --cov=db_client --cov=file_utils --cov=data_validation
+          --cov=api_client --cov=db_client --cov=file_utils --cov=data_validation --cov=csv_report
           --cov-report=term-missing --cov-report=html:python-coverage-html
 
       - name: Upload Python coverage report
