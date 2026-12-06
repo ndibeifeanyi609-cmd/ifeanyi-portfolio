@@ -56,7 +56,10 @@ def test_get_user_rejects_missing_email(api_mock, api_base_url):
     ],
 )
 def test_get_user_rejects_non_object_json(api_mock, api_base_url, payload):
-    api_mock.get(f"{api_base_url}/users/7", json=payload, status_code=200)
+    if payload is None:
+        api_mock.get(f"{api_base_url}/users/7", text="null", status_code=200)
+    else:
+        api_mock.get(f"{api_base_url}/users/7", json=payload, status_code=200)
 
     with pytest.raises(ApiError, match="must be an object"):
         get_user(api_base_url, 7)
