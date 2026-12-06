@@ -25,3 +25,9 @@ python -m pytest -v python-api-testing
 ```
 
 The repository's GitHub Actions workflow also runs these tests alongside the existing Node.js 20 and Python unit tests.
+
+## Advanced test coverage
+
+The suite practises reusable pytest fixtures, parameterized test data, HTTP status-code coverage, malformed response validation, timeout and connection-failure handling.
+
+GitHub Actions generates a self-contained HTML report named `python-api-testing-report` and uploads it as a workflow artifact, including when tests fail.
