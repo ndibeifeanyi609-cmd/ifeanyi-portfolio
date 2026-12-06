@@ -58,7 +58,7 @@ python -m pytest -v python-tests
 python -m pytest -v python-api-testing --html=python-api-testing-report.html --self-contained-html
 python -m pytest -v python-file-testing --html=python-file-testing-report.html --self-contained-html
 python -m pytest -v python-db-testing --html=python-db-testing-report.html --self-contained-html
-python -m pytest -v python-data-processing
+python -m pytest -v python-data-processing --html=python-csv-testing-report.html --self-contained-html --html=python-csv-testing-report.html --self-contained-html
 ```
 
 ## CI evidence and report artifacts
@@ -67,7 +67,7 @@ The GitHub Actions workflow is defined in `.github/workflows/ci.yml`. It:
 1. Runs the JavaScript checks with Node.js 20.
 2. Installs the Python development dependencies and runs the Python 3.12 suites.
 3. Runs CSV data-processing tests using synthetic datasets, alongside the API, file-handling and database suites.
-4. Generates a combined HTML coverage report for the named Python modules.
+4. Generates a dedicated HTML report for CSV tests and a combined HTML coverage report for the named Python modules.
 5. Uploads the HTML reports and coverage directory as workflow artifacts, including on failure where configured.
 
 **Recorded CI validation:** The GitHub Actions check named **Node.js 20 and Python 3.12 checks** completed successfully for the Python QA edge-case update on 6 December 2026. The check completed in 28 seconds. This is a recorded workflow result, not a claim that every future run will pass.
@@ -76,6 +76,7 @@ Open the repository's **Actions** tab, select the relevant **Portfolio CI** run,
 - `python-api-testing-report`
 - `python-file-testing-report`
 - `python-database-testing-report`
+- `python-csv-testing-report`
 - `python-coverage-html-report`
 
 Test counts and coverage percentages are intentionally not hard-coded here; they should be taken from the generated report for the specific CI run.
