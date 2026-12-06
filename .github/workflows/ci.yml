@@ -40,6 +40,17 @@ jobs:
         run: python -m pytest -v python-api-testing --html=python-api-testing-report.html --self-contained-html
 
 
+      - name: Run Python file handling and data validation tests
+        run: python -m pytest -v python-file-testing --html=python-file-testing-report.html --self-contained-html
+
+      - name: Upload Python file testing report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-file-testing-report
+          path: python-file-testing-report.html
+          if-no-files-found: ignore
+
       - name: Run Python database tests
         run: python -m pytest -v python-db-testing --html=python-db-testing-report.html --self-contained-html
 
