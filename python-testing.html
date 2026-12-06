@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Python testing portfolio by Ifeanyi Ndibe: pytest API-client, SQLite database, file-handling and data-validation practice suites with GitHub Actions evidence.">
+<meta name="theme-color" content="#080b12">
+<title>Python Testing Projects | Ifeanyi Ndibe</title>
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/qa-case-studies.css?v=3">
+</head>
+<body class="case-page">
+<a class="skip-link" href="#python-content">Skip to Python testing projects</a>
+<header><div class="container navbar"><a class="brand" href="./">IFEANYI NDIBE</a><div class="case-nav"><a href="./">Portfolio</a><a href="./qa-case-studies.html">QA case studies</a><a href="./resume.html">Professional CV</a></div></div></header>
+<main id="python-content">
+<section class="case-hero"><div class="container">
+<div class="section-kicker">Python · pytest · automated testing</div>
+<h1>Python testing projects and practical evidence.</h1>
+<p class="muted">A collection of isolated practice suites built to develop repeatable testing skills across API-client behaviour, database operations, file handling and data validation. The projects use mocked responses, synthetic data and temporary or in-memory databases.</p>
+<div class="case-tags"><span>Python 3.12</span><span>pytest</span><span>GitHub Actions</span><span>Practice projects</span></div>
+</div></section>
+<section class="container case-list">
+<article class="case-card">
+<div class="case-index">PROJECT 01 · API TESTING</div>
+<h2>Python API-client testing</h2>
+<p class="case-lead">Tested API-client behaviour using pytest and mocked HTTP responses, without depending on a live service or real credentials.</p>
+<div class="case-grid">
+<div><h3>Coverage</h3><ul><li>Successful and unsuccessful HTTP responses</li><li>Response status and JSON structure</li><li>Malformed responses and invalid JSON</li><li>Missing fields and unexpected response shapes</li><li>Request failures and error handling</li></ul></div>
+<div><h3>Source files</h3><ul><li><a href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/blob/main/python-api-testing/api_client.py">API client implementation</a></li><li><a href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/blob/main/python-api-testing/test_api_client.py">pytest test cases</a></li><li><a href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/blob/main/python-api-testing/conftest.py">Shared fixtures</a></li><li><a href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/blob/main/python-api-testing/README.md">Project README</a></li></ul></div>
+</div>
+</article>
+<article class="case-card">
+<div class="case-index">PROJECT 02 · DATABASE TESTING</div>
+<h2>Python SQLite database testing</h2>
+<p class="case-lead">Used a fresh in-memory SQLite database to practise database test isolation and validation without connecting to ChatTBM or an external database.</p>
+<div class="case-grid">
+<div><h3>Coverage</h3><ul><li>Create, read, update and delete operations</li><li>Uniqueness and CHECK constraints</li><li>Parameterized SQL queries</li><li>Transaction behaviour and rollback</li><li>Fresh database fixtures for test isolation</li></ul></div>
+<div><h3>Source files</h3><ul><li><a href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/blob/main/python-db-testing/db_client.py">Database client</a></li><li><a href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/blob/main/python-db-testing/test_db_client.py">pytest database tests</a></li><li><a href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/blob/main/python-db-testing/conftest.py">Database fixtures</a></li><li><a href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/blob/main/python-db-testing/README.md">Project README</a></li></ul></div>
+</div>
+</article>
+<article class="case-card">
+<div class="case-index">PROJECT 03 · FILES &amp; DATA VALIDATION</div>
+<h2>Python file handling and data validation</h2>
+<p class="case-lead">Practised validating file operations and structured input using synthetic test data and controlled test fixtures.</p>
+<div class="case-grid">
+<div><h3>Coverage</h3><ul><li>File read/write behaviour</li><li>Missing or invalid file inputs</li><li>JSON data operations</li><li>Input and field validation</li><li>Invalid data and error handling</li></ul></div>
+<div><h3>Source files</h3><ul><li><a href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/blob/main/python-file-testing/file_utils.py">File utilities</a></li><li><a href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/blob/main/python-file-testing/test_file_utils.py">File utility tests</a></li><li><a href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/blob/main/python-file-testing/data_validation.py">Data validation functions</a></li><li><a href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/blob/main/python-file-testing/test_data_validation.py">Data validation tests</a></li></ul></div>
+</div>
+</article>
+<article class="case-card">
+<div class="case-index">AUTOMATION · CONTINUOUS INTEGRATION</div>
+<h2>Python checks in GitHub Actions</h2>
+<p class="case-lead">Integrated Python 3.12 and pytest execution into the portfolio CI workflow alongside the Node.js 20 checks.</p>
+<div class="case-grid">
+<div><h3>Verified result</h3><p>Portfolio CI run #132 completed successfully after the Python execution report was added. The earlier run #129 also completed successfully with the Python setup, dependency installation and unit, API, file/data and database test steps passing.</p></div>
+<div><h3>CI evidence</h3><ul><li><a href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/actions/runs/47705417165">Latest successful CI run #132</a></li><li><a href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/actions/runs/47705153658">Python test execution run #129</a></li><li><a href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/blob/main/.github/workflows/ci.yml">CI workflow configuration</a></li></ul></div>
+</div>
+<p class="case-status"><strong>Scope note:</strong> These are isolated Python practice projects using mocked HTTP responses and synthetic data. They demonstrate hands-on learning and test automation practice; they are not represented as tests against ChatTBM's live services or production database.</p>
+</article>
+<section class="plan-method">
+<div class="section-kicker">Related QA documentation</div>
+<h2>Explore more testing evidence</h2>
+<div class="plan-actions"><a class="button" href="./qa-case-studies.html">ChatTBM QA case studies</a><a class="button secondary" href="./qa-test-plan.html">QA test design</a><a class="button secondary" href="./qa-test-execution.html">QA execution report</a><a class="button secondary" href="./resume.html">Professional CV</a></div>
+</section>
+</section>
+</main>
+<footer><div class="container footer-content"><span>© <span id="year"></span> Ifeanyi Ndibe</span><span>Python testing practice · Evidence-based documentation</span></div></footer>
+<script>const year=document.querySelector("#year");if(year)year.textContent=new Date().getFullYear();</script>
+</body></html>
