@@ -36,5 +36,13 @@ jobs:
       - name: Run Python unit tests
         run: python -m pytest -v python-tests
 
-      - name: Run Python API tests
-        run: python -m pytest -v python-api-testing
+      - name: Run Python API tests and generate HTML report
+        run: python -m pytest -v python-api-testing --html=python-api-testing-report.html --self-contained-html
+
+      - name: Upload Python API test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-api-testing-report
+          path: python-api-testing-report.html
+          if-no-files-found: ignore
