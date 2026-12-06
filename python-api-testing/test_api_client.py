@@ -1,6 +1,5 @@
 """Isolated API-client tests using mocked HTTP responses."""
 
-import requests
 import requests_mock
 import pytest
 
@@ -74,10 +73,9 @@ def test_get_user_rejects_non_object_json():
             get_user(BASE_URL, 7)
 
 
-def test_get_user_uses_configured_timeout():
+def test_get_user_handles_server_error():
     with requests_mock.Mocker() as mock:
-        mock.get(USER_URL, json=VALID_USER, status_code=200)
+        mock.get(USER_URL, status_code=500)
 
-        get_user(BASE_URL, 7, timeout=2)
-
-    assert mock.last_request is not None
+        with pytest.raises(ApiError, match="User request failed"):
+            get_user(BASE_URL, 7)
