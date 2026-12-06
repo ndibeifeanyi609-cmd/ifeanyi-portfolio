@@ -40,7 +40,20 @@
 <div><h3>Actual result</h3><p>The inspected copy reported nine application tables and a read-only diagnostic context. The expected <code>chattbm_password_reset_tokens</code> and <code>chattbm_auth_rate_limits</code> tables were absent.</p></div>
 </div>
 <div class="case-evidence"><h3>Evidence reviewed</h3><ul><li>Read-only diagnostic report showing database identity and role information.</li><li>Reported table inventory for the isolated copy.</li><li>Expected migration filenames used for comparison.</li></ul></div>
-<p class="case-status"><strong>Conclusion:</strong> The connection and read-only inspection were confirmed, but the schema inventory was incomplete. The two missing tables were recorded as outstanding findings, not as a passed schema check.</p>
+<div class="case-evidence case-follow-up" id="database-follow-up">
+<h3>QA recommendations and follow-up</h3>
+<p>The following actions are recommendations for an authorised follow-up; they are not represented as completed work.</p>
+<ol>
+<li>Confirm the approved isolated staging target and the migration history before any remediation.</li>
+<li>Ask an authorised maintainer to apply migrations <code>004_password_reset_tokens.sql</code> and <code>005_auth_rate_limits.sql</code> through the approved deployment process. Do not attempt schema changes through the read-only diagnostic login.</li>
+<li>After the authorised change, repeat the read-only inventory against the same approved copy and verify whether both <code>chattbm_password_reset_tokens</code> and <code>chattbm_auth_rate_limits</code> are present.</li>
+<li>Retain the database identity, active role, read-only status, TLS requirement and timestamped diagnostic output with the retest record.</li>
+<li>If the related features are enabled in staging, perform focused application-level checks for the password-reset and authentication-rate-limit flows.</li>
+</ol>
+<p><strong>Closure criteria:</strong> Close this finding only after both expected tables are confirmed in the approved target and the relevant follow-up checks have recorded their actual outcomes. If either table is still absent, keep the finding open and document the new evidence.</p>
+<p><strong>Severity note:</strong> No severity is assigned from this inventory alone. Business impact and priority require assessment against the affected staging workflows.</p>
+</div>
+<p class="case-status"><strong>Conclusion:</strong> The connection and read-only inspection were confirmed, but the schema inventory was incomplete. The two missing tables were recorded as outstanding findings, not as a passed schema check. Their remediation and post-change verification remain follow-up work.</p>
 </article>
 
 <article class="case-card" id="tls-investigation">
