@@ -7,6 +7,7 @@ const css = fs.readFileSync("src/style.css", "utf8");
 const script = fs.readFileSync("src/script.js", "utf8");
 const caseStudies = fs.readFileSync("qa-case-studies.html", "utf8");
 const defectReport = fs.readFileSync("qa-bug-report.html", "utf8");
+const executionReport = fs.readFileSync("qa-test-execution.html", "utf8");
 
 test("homepage has metadata, a title and responsive viewport", () => {
   assert.match(html, /<title>Ifeanyi Ndibe/);
@@ -127,9 +128,9 @@ test("QA test design page separates recorded outcomes from proposed checks", () 
     "Observed:",
     "same approved isolated copy",
     "No secrets, database URLs or personal tester responses",
-    "7230cdc",
+    "56f6d50",
     "WEB-PUB-001",
-    "Pages build and deployment run #45"
+    "Pages build and deployment run #47"
   ]) {
     assert.ok(testPlan.includes(phrase), `Missing QA evidence boundary: ${phrase}`);
   }
@@ -158,4 +159,20 @@ test("sample QA defect report is evidence-based and linked from the portfolio", 
   }
   assert.match(html, /qa-bug-report\.html/);
   assert.match(testPlan, /qa-bug-report\.html/);
+});
+
+
+test("QA execution report records evidence-based outcomes and latest CI and Pages runs", () => {
+  for (const phrase of [
+    "QA test execution report", "Evidence snapshot: 6 December 2026",
+    "AUTH-001", "Passed on retest", "DB-001", "Failed · Finding open",
+    "DB-002", "Diagnostic confirmed", "TLS-001", "Blocked · Preflight not cleared",
+    "UAT-001", "Qualitative feedback collected", "WEB-CI-001",
+    "Portfolio CI run #81", "WEB-PUB-001", "Pages deployment run #47",
+    "56f6d50", "AUTH-002", "Not executed",
+    "This report summarises recorded evidence; it does not claim a new test run"
+  ]) assert.ok(executionReport.includes(phrase), `Missing execution-report detail: ${phrase}`);
+  assert.match(html, /qa-test-execution\.html/);
+  assert.match(testPlan, /qa-test-execution\.html/);
+  assert.match(defectReport, /qa-test-execution\.html/);
 });
