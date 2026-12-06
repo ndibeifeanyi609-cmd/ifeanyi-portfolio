@@ -39,6 +39,18 @@ jobs:
       - name: Run Python API tests and generate HTML report
         run: python -m pytest -v python-api-testing --html=python-api-testing-report.html --self-contained-html
 
+
+      - name: Run Python database tests
+        run: python -m pytest -v python-db-testing --html=python-db-testing-report.html --self-contained-html
+
+      - name: Upload Python database test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-database-testing-report
+          path: python-db-testing-report.html
+          if-no-files-found: ignore
+
       - name: Upload Python API test report
         if: always()
         uses: actions/upload-artifact@v4
