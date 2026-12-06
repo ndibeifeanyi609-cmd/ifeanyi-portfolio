@@ -5,6 +5,7 @@ import requests
 
 from api_client import ApiError, get_user
 
+
 @pytest.mark.parametrize("user_id", [1, 7, 42])
 def test_get_user_returns_valid_json(api_mock, api_base_url, valid_user, user_id):
     url = f"{api_base_url}/users/{user_id}"
