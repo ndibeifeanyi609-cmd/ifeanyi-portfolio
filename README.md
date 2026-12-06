@@ -13,7 +13,8 @@ Independent and concept projects are labelled clearly. ChatTBM is an active deve
 
 ## Professional focus
 
-- **Software development:** HTML, CSS, JavaScript, Node.js, API integration, PostgreSQL fundamentals, Git and GitHub.
+- **Software development:** HTML, CSS, JavaScript, Node.js, Python, API integration, PostgreSQL fundamentals, Git and GitHub.
+- **Python testing tools:** Python 3.12, pytest, requests-mock, pytest-html, pytest-cov and SQLite for portfolio test suites.
 - **Software testing and QA:** staging validation, authentication workflow checks, issue investigation and feedback-led improvements.
 - **Digital product development:** product planning, feature shaping, user feedback and iterative improvement.
 - **Brand and web design:** brand identity concepts, website layouts and responsive presentation.
