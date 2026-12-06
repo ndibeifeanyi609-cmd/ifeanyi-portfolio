@@ -1,5 +1,6 @@
 # ruff: noqa: I001
 # ruff: noqa: I001
+# ruff: noqa: I001
 """Additional API-client edge-case tests for QA practice."""
 
 import pytest
