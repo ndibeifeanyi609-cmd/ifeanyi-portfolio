@@ -107,3 +107,28 @@ test("QA case studies document investigation steps, expected and actual results"
     assert.ok(caseStudies.includes(phrase), `Missing TLS investigation detail: ${phrase}`);
   }
 });
+
+const testPlan = fs.readFileSync("qa-test-plan.html", "utf8");
+
+test("QA test design page separates recorded outcomes from proposed checks", () => {
+  for (const id of ["AUTH-001", "DB-001", "DB-002", "TLS-001", "UAT-001", "WEB-CI-001", "AUTH-002", "AUTH-003"]) {
+    assert.ok(testPlan.includes(id), `Missing test case: ${id}`);
+  }
+  for (const phrase of [
+    "Passed on retest",
+    "Finding remains open",
+    "Diagnostic confirmed",
+    "Preflight not cleared",
+    "Feedback collected",
+    "Passed",
+    "Planned · Not run",
+    "Expected:",
+    "Observed:",
+    "same approved isolated copy",
+    "No secrets, database URLs or personal tester responses"
+  ]) {
+    assert.ok(testPlan.includes(phrase), `Missing QA evidence boundary: ${phrase}`);
+  }
+  assert.match(html, /qa-test-plan\.html/);
+  assert.match(caseStudies, /qa-test-plan\.html/);
+});
