@@ -57,16 +57,41 @@
 </article>
 
 <article class="case-card" id="tls-investigation">
-<div class="case-index">CASE 03 · ENVIRONMENT &amp; SECURITY BOUNDARIES</div><h2>TLS and read-only staging connection checks</h2>
-<p class="case-lead">Investigated secure database connectivity and checks designed to prevent diagnostics from targeting an unapproved database.</p>
+<div class="case-index">CASE 03 · ENVIRONMENT &amp; SECURITY BOUNDARIES</div><h2>TLS/SSL connection and staging preflight investigation</h2>
+<p class="case-lead">Investigated a failed TLS handshake and a sequence of staging preflight checks designed to prevent diagnostics from reaching an unapproved database or using an unintended access role.</p>
 <div class="case-grid">
-<div><h3>Objective and context</h3><p>Establish that staging diagnostics use an explicitly encrypted connection, the approved isolated copy and read-only credentials.</p></div>
-<div><h3>Investigation steps</h3><ol><li>Investigated a TLS handshake/configuration failure.</li><li>Reviewed the connection configuration and made SSL explicit with <code>sslmode=require</code>.</li><li>Checked the required copy read-only database secret and expected target identity.</li><li>Reviewed preflight failures when the secret was missing or the target was unexpected.</li><li>Used a separate read-only diagnostic to inspect the isolated copy identity and access mode.</li></ol></div>
-<div><h3>Expected result</h3><p>Preflight should proceed only when the approved isolated copy, intended read-only login and explicit TLS requirement are all present and validated.</p></div>
-<div><h3>Actual result</h3><p>Some preflight attempts correctly stopped because the copy read-only secret was missing or the database target was unexpected. A separate read-only diagnostic later confirmed the isolated copy identity and read-only access. The schema gaps remained outstanding.</p></div>
+<div><h3>Objective and context</h3><p>Establish whether the read-only diagnostic connection and staging preflight could verify an explicitly encrypted connection to the approved isolated staging copy, using the intended read-only login. The investigation covered connection configuration and target validation; it did not authorise schema changes or production access.</p></div>
+<div><h3>Investigation steps</h3><ol>
+<li>Reviewed the connection diagnostic output. DNS lookup succeeded, but the external staging read-only connection failed during the TLS handshake.</li>
+<li>Reviewed the connection string requirement and made TLS explicit by adding <code>sslmode=require</code>.</li>
+<li>Ran the staging preflight and found that <code>STAGING_COPY_READONLY_DATABASE_URL</code> had not been configured.</li>
+<li>After the missing secret was supplied, reviewed the next preflight result. It refused to continue because the target did not satisfy the expected approved isolated copy, read-only login and <code>sslmode=require</code> conditions.</li>
+<li>Separately reviewed a successful read-only diagnostic report for the isolated copy <code>chattbm_staging_isolated_ahbd</code>. The report identified login role <code>staging_readonly</code>, active role <code>chattbm_staging_isolated_user</code> and <code>readOnly: true</code>.</li>
+</ol></div>
+<div><h3>Expected result</h3><p>The diagnostic connection should explicitly require TLS and report the approved isolated database identity with read-only access. Preflight should proceed only when the configured copy URL, target identity, intended read-only login and TLS requirement all match the approved conditions; otherwise it should stop safely.</p></div>
+<div><h3>Actual result</h3><p>The initial connection diagnostic failed during the TLS handshake. The connection configuration was then updated to require TLS explicitly. Preflight first stopped because the copy read-only secret was missing, and a later attempt refused an unexpected target. A separate read-only diagnostic subsequently returned a successful report for <code>chattbm_staging_isolated_ahbd</code>, confirming the reported database identity and read-only context. That separate diagnostic does not establish that the preflight passed.</p></div>
 </div>
-<div class="case-evidence"><h3>Evidence reviewed</h3><ul><li>Connection diagnostic output and explicit SSL requirement.</li><li>Preflight messages for missing secret and unexpected target.</li><li>Read-only diagnostic report for the isolated copy.</li></ul></div>
-<p class="case-status"><strong>Conclusion:</strong> The checks exposed unsafe or incomplete configuration and rejected those preflight attempts. The separate read-only inspection confirmed the intended database identity and access mode; this does not mean every preflight passed.</p>
+<div class="case-evidence"><h3>Evidence reviewed</h3><ul>
+<li>Connection diagnostic output showing DNS lookup success and the TLS handshake failure.</li>
+<li>Connection configuration updated to include the explicit <code>sslmode=require</code> parameter.</li>
+<li>Preflight output identifying the missing <code>STAGING_COPY_READONLY_DATABASE_URL</code> setting.</li>
+<li>Subsequent preflight refusal stating that the approved isolated copy, read-only login and TLS requirement were not all verified.</li>
+<li>Successful read-only diagnostic JSON report showing the isolated copy identity, login role, active role and read-only status.</li>
+</ul><p><strong>Security note:</strong> Database URLs, passwords, tokens and other secret values are not reproduced in this case study.</p></div>
+<div class="case-evidence case-follow-up" id="tls-follow-up">
+<h3>QA recommendations and follow-up</h3>
+<p>These are recommended verification steps. They are not represented as completed remediation or as a successful preflight run.</p>
+<ol>
+<li>Confirm that the configured copy URL points only to the approved isolated staging copy and explicitly requires TLS with <code>sslmode=require</code>.</li>
+<li>Verify that the configured credential is the designated read-only login. Do not use an application owner or write-capable role for diagnostic inspection.</li>
+<li>Rerun the preflight after the required secret and approved target configuration have been independently checked. Preserve any refusal output rather than bypassing the target guard.</li>
+<li>Record the database identity, login role, active role, read-only status, TLS requirement and timestamp from the same diagnostic run.</li>
+<li>Keep the schema inventory finding from Case 02 open until the missing tables are verified through an authorised remediation and a subsequent read-only retest.</li>
+</ol>
+<p><strong>Closure criteria:</strong> Close the connection-configuration finding only when the approved-target preflight and the read-only diagnostic both complete against the same approved isolated copy, with explicit TLS and the intended read-only role confirmed. If preflight refuses the target or any identity/access check is uncertain, keep the finding open.</p>
+<p><strong>Severity note:</strong> No severity is assigned from the connection logs alone. Any impact assessment should consider the affected staging workflow and whether an unsafe target or excessive database permission was actually reached; the observed preflight refusals are protective outcomes, not proof of unauthorised access.</p>
+</div>
+<p class="case-status"><strong>Conclusion:</strong> The investigation recorded an initial TLS handshake failure, an explicit TLS connection requirement, missing and unexpected-target preflight conditions, and a separate successful read-only diagnostic for the isolated copy. The preflight refusals were not bypassed or described as passes. The separate diagnostic confirmed its reported identity and read-only context, while the outstanding schema gaps remained unresolved.</p>
 </article>
 
 <article class="case-card" id="tester-feedback">
