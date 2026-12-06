@@ -96,3 +96,22 @@ footer{padding:1.8rem 0;color:#9ba7bb;border-top:1px solid #202a3a;font-size:.88
 .development-visual>span span{background:linear-gradient(90deg,var(--cyan),#4585ff,#d52cff);background-clip:text;-webkit-background-clip:text;color:transparent}
 .development-visual small{color:#9bb8f4;font-size:.7rem;font-weight:750;letter-spacing:.2em}
 @media(min-width:900px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.project-development{grid-column:1/-1;display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr)}.project-development .development-visual{min-height:100%;border-bottom:0;border-right:1px solid var(--border)}.project-development .project-body{align-self:center;padding:clamp(1.5rem,4vw,3rem)}}
+
+/* Practical QA experience */
+.qa-section{background:linear-gradient(180deg,#0a101c,#080b12)}
+.qa-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:2rem 0 2.5rem}
+.qa-summary>div{display:flex;flex-direction:column;gap:.2rem;padding:1.1rem 1.25rem;border:1px solid var(--border);border-radius:15px;background:#101725}
+.qa-summary strong{font-size:1.15rem;color:#e8efff}
+.qa-summary span,.qa-evidence{color:#9eabc0;font-size:.86rem}
+.qa-subheading{margin:2rem 0 1rem;font-size:1.35rem}
+.qa-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.qa-case{padding:1.4rem;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,#111a2a,#0c1220)}
+.qa-case h3{margin:1rem 0 .6rem;font-size:1.15rem}
+.qa-case p{color:var(--muted)}
+.qa-evidence{display:block;margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)}
+.qa-method{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,1fr);gap:2rem;align-items:start;margin-top:1.5rem;padding:clamp(1.4rem,4vw,2.2rem);border:1px solid #293b5a;border-radius:20px;background:#0d1523}
+.qa-method h3{margin:.55rem 0;font-size:1.4rem}
+.qa-method ol{margin:0;padding-left:1.3rem;color:#cbd6e9}
+.qa-method li{margin:.55rem 0}
+.qa-note{margin-top:1.2rem;color:#8793a8;font-size:.88rem}
+@media(max-width:760px){.qa-summary{grid-template-columns:1fr}.qa-cases{grid-template-columns:1fr}.qa-method{grid-template-columns:1fr}}
