@@ -19,6 +19,7 @@
       <a class="brand" href="#">IFEANYI NDIBE</a>
       <button id="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
       <nav id="navigation" hidden>
+        <a href="#qa">QA experience</a>
         <a href="#about">About</a>
         <a href="#development">Development</a>
         <a href="#engineering">Engineering</a>
@@ -124,6 +125,73 @@
           <a class="button secondary" href="./ChatTBM_Software_Development_Case_Study.pdf" target="_blank" rel="noopener noreferrer">Read the case study ↗</a>
         </div>
         <p class="engineering-note">Experience is described at the level demonstrated by current project work. This section does not claim seniority, production launch or expert-level proficiency across every listed technology.</p>
+      </div>
+    </section>
+
+    <section id="qa" class="qa-section">
+      <div class="container">
+        <div class="section-kicker">Software testing &amp; quality assurance</div>
+        <h2>Testing real workflows and investigating real defects.</h2>
+        <p class="muted section-intro">My QA experience is grounded in developing and validating ChatTBM in a private staging environment. I combine hands-on workflow checks, backend diagnostics, configuration validation and feedback from five private testers. I record both successful checks and issues that still need resolution.</p>
+        <div class="qa-summary">
+          <div><strong>ChatTBM</strong><span>Project under development</span></div>
+          <div><strong>Staging</strong><span>Test environment</span></div>
+          <div><strong>5 testers</strong><span>Private user feedback</span></div>
+        </div>
+        <h3 class="qa-subheading">Practical testing examples</h3>
+        <div class="qa-cases">
+          <article class="qa-case">
+            <span class="capability-number">01 · AUTHENTICATION</span>
+            <h3>Google OAuth sign-in validation</h3>
+            <p>Investigated sign-in failures involving OAuth client configuration and callback settings. Checked the staging redirect configuration, corrected invalid client credentials and subsequently confirmed successful Google sign-in.</p>
+            <span class="qa-evidence">Evidence: authentication troubleshooting and successful staging sign-in</span>
+          </article>
+          <article class="qa-case">
+            <span class="capability-number">02 · DATABASE</span>
+            <h3>Read-only database and schema checks</h3>
+            <p>Used staging diagnostic scripts to inspect database identity, active role, read-only access and application tables. Identified an incomplete schema where expected password-reset and authentication-rate-limit tables were missing.</p>
+            <span class="qa-evidence">Evidence: diagnostic report identified missing expected tables</span>
+          </article>
+          <article class="qa-case">
+            <span class="capability-number">03 · ENVIRONMENT CONFIGURATION</span>
+            <h3>TLS and staging connection diagnostics</h3>
+            <p>Investigated staging database connection failures, including TLS requirements and connection-string configuration. Updated the connection settings to require SSL and continued validating that diagnostics targeted the approved isolated copy database with a read-only login.</p>
+            <span class="qa-evidence">Evidence: TLS requirement identified; target-validation checks used to protect staging boundaries</span>
+          </article>
+          <article class="qa-case">
+            <span class="capability-number">04 · USER ACCEPTANCE FEEDBACK</span>
+            <h3>Private tester feedback</h3>
+            <p>Supported private staging tests with five testers, gathering feedback on real user workflows and using their observations to identify usability issues and product improvements.</p>
+            <span class="qa-evidence">Evidence: feedback gathered from five private testers</span>
+          </article>
+          <article class="qa-case">
+            <span class="capability-number">05 · AUTOMATED DIAGNOSTICS</span>
+            <h3>Backend checks and technical investigation</h3>
+            <p>Worked with diagnostic scripts and automated checks to investigate database connectivity, schema inventory, environment variables and application configuration. Used the results to narrow down failures and guide corrective work.</p>
+            <span class="qa-evidence">Evidence: repeatable staging diagnostic scripts and recorded check results</span>
+          </article>
+          <article class="qa-case">
+            <span class="capability-number">06 · DEVELOPMENT QUALITY</span>
+            <h3>GitHub review and change validation</h3>
+            <p>Used branches and pull requests to organise changes, review updates before merging and keep development work traceable. This supports a more controlled test-and-improve workflow.</p>
+            <span class="qa-evidence">Evidence: version-controlled portfolio and product development workflow</span>
+          </article>
+        </div>
+        <div class="qa-method">
+          <div>
+            <div class="section-kicker">Testing approach</div>
+            <h3>How I approach a test</h3>
+            <p class="muted">I aim to make testing repeatable and findings useful to the people fixing the issue.</p>
+          </div>
+          <ol>
+            <li>Understand the requirement and expected result.</li>
+            <li>Prepare the relevant environment and test conditions.</li>
+            <li>Run the workflow and compare actual with expected behaviour.</li>
+            <li>Record the result, evidence and steps to reproduce any issue.</li>
+            <li>Retest the fix and check related functionality where appropriate.</li>
+          </ol>
+        </div>
+        <p class="qa-note">These examples describe practical project work, not a claim of formal QA employment or a production release. Some staging diagnostics identified outstanding configuration or schema issues; they are presented as investigation findings, not as successful test outcomes.</p>
       </div>
     </section>
 
