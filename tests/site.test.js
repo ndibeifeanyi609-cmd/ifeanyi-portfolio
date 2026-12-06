@@ -41,3 +41,23 @@ test("homepage links its stylesheet and script and supports mobile navigation", 
   assert.ok(script.includes("addEventListener"));
   assert.ok(script.includes("Escape"));
 });
+
+test("QA experience section is linked, evidence-based and responsive", () => {
+  assert.match(html, /<a href="#qa">QA experience<\/a>/);
+  assert.match(html, /<section id="qa" class="qa-section">/);
+  for (const phrase of [
+    "Google OAuth sign-in validation",
+    "Read-only database and schema checks",
+    "TLS and staging connection diagnostics",
+    "Private tester feedback",
+    "Backend checks and technical investigation",
+    "GitHub review and change validation",
+    "five private testers"
+  ]) {
+    assert.ok(html.includes(phrase), `Missing QA evidence: ${phrase}`);
+  }
+  assert.match(html, /not a claim of formal QA employment or a production release/);
+  assert.ok(css.includes(".qa-section"));
+  assert.ok(css.includes(".qa-cases"));
+  assert.ok(css.includes("@media(max-width:760px)"));
+});
