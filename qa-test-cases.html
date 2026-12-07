@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A practical QA test-case library showing test objectives, preconditions, steps, expected results and evidence-based status.">
+<meta name="theme-color" content="#080b12"><title>QA Test Case Library | Ifeanyi Ndibe</title>
+<link rel="stylesheet" href="src/style.css"><link rel="stylesheet" href="src/qa-test-plan.css">
+</head>
+<body class="test-plan-page">
+<a class="skip-link" href="#cases-content">Skip to test cases</a>
+<header><div class="container navbar"><a class="brand" href="./">IFEANYI NDIBE</a><nav class="plan-nav"><a href="./">Portfolio</a><a href="./qa-test-plan.html">Test design</a><a href="./qa-test-execution.html">Execution report</a><a href="./qa-bug-report.html">Defect report</a><a href="./resume.html">Professional CV</a></nav></div></header>
+<main id="cases-content">
+<section class="plan-hero"><div class="container">
+<div class="section-kicker">Software testing &amp; quality assurance</div>
+<h1>Practical QA test-case library.</h1>
+<p class="muted">A sample of how I turn requirements and observed issues into repeatable test cases, with clear preconditions, steps, expected results and honest execution status.</p>
+<div class="plan-tags"><span>Manual test design</span><span>API &amp; data validation</span><span>Project-based evidence</span></div>
+</div></section>
+<section class="container plan-content">
+<div class="plan-notice"><strong>Scope and evidence boundary</strong><p>ChatTBM is a private staging project, not a production service. Cases marked executed reflect recorded evidence only. Python API examples are isolated portfolio practice tests using mocked HTTP responses; they are not tests against a live external API or ChatTBM production. Planned cases are explicitly marked not executed.</p></div>
+<div class="plan-section-heading"><div class="section-kicker">How to read this library</div><h2>Test status is evidence-based</h2></div>
+<div class="plan-summary">
+<article><strong>Executed</strong><span>There is a recorded outcome or test-suite evidence</span></article>
+<article><strong>Finding</strong><span>A check exposed an issue that remains unresolved</span></article>
+<article><strong>Blocked</strong><span>A prerequisite or safety guard prevented completion</span></article>
+<article><strong>Not run</strong><span>Designed for a future authorised test window</span></article>
+</div>
+<div class="plan-section-heading"><div class="section-kicker">ChatTBM private staging</div><h2>Manual and diagnostic test cases</h2></div>
+<div class="test-case-list">
+<article class="test-case"><div class="test-case-top"><span class="test-id">AUTH-001 · Functional / authentication</span><span class="test-status passed">Passed on retest</span></div>
+<h3>Google OAuth sign-in</h3><p class="test-purpose">Verify that an authorised test user can complete Google sign-in and return to the staging application.</p>
+<div class="test-meta"><span><b>Preconditions</b> Approved staging URL; authorised OAuth configuration</span><span><b>Test data</b> Controlled test account</span></div>
+<h4>Steps</h4><ol><li>Open the approved staging sign-in page.</li><li>Choose Google sign-in and observe the authentication response.</li><li>After the authorised configuration correction, repeat the same flow.</li><li>Confirm the application receives the successful sign-in return.</li></ol>
+<p class="test-result"><b>Expected:</b> Sign-in completes and returns to the staging application without an OAuth client error.</p><p class="test-result"><b>Actual:</b> Initial attempt returned <code>401 invalid_client</code>. After the client secret configuration was corrected, Google sign-in succeeded.</p><p class="test-caveat">Pass applies only to the recorded retest after correction, not the initial attempt.</p></article>
+<article class="test-case"><div class="test-case-top"><span class="test-id">DB-001 · Database / schema</span><span class="test-status failed">Finding remains open</span></div>
+<h3>Expected migration tables are present</h3><p class="test-purpose">Compare the isolated staging copy's application table inventory with the expected password-reset and rate-limit migrations.</p>
+<div class="test-meta"><span><b>Preconditions</b> Approved isolated copy; designated read-only diagnostic</span><span><b>Test data</b> Schema metadata only</span></div>
+<h4>Steps</h4><ol><li>Connect through the approved read-only diagnostic path with TLS required.</li><li>Record database identity and read-only context.</li><li>Collect the application table inventory.</li><li>Compare the inventory with migrations <code>004_password_reset_tokens.sql</code> and <code>005_auth_rate_limits.sql</code>.</li></ol>
+<p class="test-result"><b>Expected:</b> <code>chattbm_password_reset_tokens</code> and <code>chattbm_auth_rate_limits</code> are present.</p><p class="test-result"><b>Actual:</b> Both expected tables were absent from the recorded nine-table inventory.</p><p class="test-caveat">Unresolved schema finding. No remediation or successful retest is claimed; changes belong to an authorised maintainer.</p></article>
+<article class="test-case"><div class="test-case-top"><span class="test-id">DB-002 · Database / access control</span><span class="test-status passed">Diagnostic confirmed</span></div>
+<h3>Read-only database identity and role</h3><p class="test-purpose">Confirm that the diagnostic session identifies the intended isolated database and read-only access context.</p>
+<h4>Steps</h4><ol><li>Run the approved read-only diagnostic.</li><li>Inspect the reported database, login role, active role and read-only flag.</li><li>Record the output without publishing credentials or connection strings.</li></ol>
+<p class="test-result"><b>Expected:</b> The approved isolated copy and intended read-only context are reported.</p><p class="test-result"><b>Actual:</b> A successful report identified <code>chattbm_staging_isolated_ahbd</code>, login role <code>staging_readonly</code>, active role <code>chattbm_staging_isolated_user</code> and <code>readOnly: true</code>.</p><p class="test-caveat">This separate diagnostic does not prove schema completeness or that the later preflight passed.</p></article>
+<article class="test-case"><div class="test-case-top"><span class="test-id">TLS-001 · Environment / security guard</span><span class="test-status blocked">Preflight not cleared</span></div>
+<h3>TLS requirement and approved-target preflight</h3><p class="test-purpose">Verify that the diagnostic process requires TLS and refuses to proceed when the target does not match the approved isolated copy and read-only login.</p>
+<h4>Steps</h4><ol><li>Review DNS and TLS diagnostic output.</li><li>Record the initial TLS handshake failure.</li><li>Make TLS explicit with <code>sslmode=require</code>.</li><li>After the missing copy-read-only secret is supplied, inspect the preflight result.</li></ol>
+<p class="test-result"><b>Expected:</b> Preflight proceeds only when approved target, read-only login and TLS conditions are all verified; otherwise it stops.</p><p class="test-result"><b>Actual:</b> Initial TLS handshake failed. A later preflight refused an unexpected target.</p><p class="test-caveat">The refusal is a protective outcome, not a passed connection test. Verification remains open until an approved rerun confirms all conditions.</p></article>
+</div>
+<div class="plan-section-heading"><div class="section-kicker">Portfolio practice project</div><h2>Automated API test cases</h2></div>
+<p class="muted">The following cases are implemented in a Python/pytest practice suite. HTTP responses are mocked, so these validate the API client logic and error handling in isolation.</p>
+<div class="test-case-list">
+<article class="test-case"><div class="test-case-top"><span class="test-id">API-001 · Response validation</span><span class="test-status observed">Implemented in practice suite</span></div>
+<h3>Valid user response and request construction</h3><p class="test-purpose">Check that the API client returns a valid user object and sends the expected GET request.</p>
+<h4>Steps</h4><ol><li>Configure a mocked successful response with a valid user object.</li><li>Call the client for a selected user ID.</li><li>Assert the returned payload, request method and request path.</li></ol>
+<p class="test-result"><b>Expected:</b> The returned object matches the response and the client sends the expected GET request.</p><p class="test-caveat">Parametrised test data includes user IDs 1, 7 and 42. This is mocked practice coverage, not a live API test.</p></article>
+<article class="test-case"><div class="test-case-top"><span class="test-id">API-002 · Negative / error handling</span><span class="test-status observed">Implemented in practice suite</span></div>
+<h3>HTTP errors, invalid JSON and malformed user data</h3><p class="test-purpose">Check that the API client rejects unsuccessful responses and invalid or incomplete payloads predictably.</p>
+<h4>Steps</h4><ol><li>Simulate HTTP error responses including 400, 401, 403, 404, 429, 500 and 503.</li><li>Simulate invalid JSON and non-object JSON values.</li><li>Simulate missing or invalid fields such as ID, name and email.</li><li>Simulate timeout and connection errors.</li><li>Assert that the client raises the expected <code>ApiError</code>.</li></ol>
+<p class="test-result"><b>Expected:</b> Invalid responses and transport failures are handled as defined by the client, rather than accepted as valid user data.</p><p class="test-caveat">Cases are present in the isolated pytest source. Do not interpret them as proof of a live service's availability or behaviour.</p></article>
+</div>
+<div class="plan-section-heading"><div class="section-kicker">Future authorised test window</div><h2>Planned cases — not executed</h2></div>
+<div class="test-case-list">
+<article class="test-case proposed"><div class="test-case-top"><span class="test-id">AUTH-002 · Password reset</span><span class="test-status planned">Not executed</span></div><h3>Password-reset workflow</h3><p class="test-purpose">After an authorised maintainer confirms the migration and feature are available in approved staging, test request, valid link, expired link, invalid link and already-used link behaviour.</p><p class="test-result"><b>Expected:</b> Each controlled test condition produces the documented user-facing result and only a valid, unused link completes the reset.</p><p class="test-caveat">Not run. Requires confirmed feature readiness, controlled test accounts and approved test email delivery.</p></article>
+<article class="test-case proposed"><div class="test-case-top"><span class="test-id">AUTH-003 · Rate limiting</span><span class="test-status planned">Not executed</span></div><h3>Authentication rate-limit behaviour</h3><p class="test-purpose">After the migration and documented policy are confirmed, run a controlled sequence below, at and above the approved threshold.</p><p class="test-result"><b>Expected:</b> Responses and recovery behaviour match the documented policy.</p><p class="test-caveat">Not run. Requires approved staging and a maintainer-approved safe test threshold; no high-volume testing.</p></article>
+</div>
+<div class="plan-method"><div class="section-kicker">Related evidence</div><h2>Supporting QA records</h2><p class="muted">Use the linked reports for the fuller investigation history, defect details and execution context.</p><div class="plan-actions"><a class="button" href="./qa-test-plan.html">Test design &amp; evidence</a><a class="button" href="./qa-test-execution.html">Execution report</a><a class="button" href="./qa-bug-report.html">Sample defect report</a><a class="button" href="./python-testing.html">Python testing project</a><a class="button" href="./qa-case-studies.html">QA case studies</a></div></div>
+</section></main>
+<footer class="container"><p class="muted">Ifeanyi Ndibe · Software Testing &amp; Quality Assurance · Project-based portfolio evidence</p></footer>
+</body></html>
