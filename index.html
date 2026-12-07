@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ifeanyi Ndibe is focused on software testing and quality assurance, with practical experience building and validating digital products and web applications.">
   <meta name="theme-color" content="#080b12">
+<link rel="canonical" href="https://ndibeifeanyi609-cmd.github.io/ifeanyi-portfolio/">
   <meta property="og:type" content="website">
+<meta property="og:url" content="https://ndibeifeanyi609-cmd.github.io/ifeanyi-portfolio/">
+<meta name="twitter:card" content="summary">
   <meta property="og:title" content="Ifeanyi Ndibe | Software Testing & QA">
   <meta property="og:description" content="Explore Ifeanyi Ndibe's work in digital products, software testing, brand identity and web development.">
   <title>Ifeanyi Ndibe | Software Testing & QA | Software Development</title>
@@ -22,6 +25,8 @@
         <a href="#profile">Professional profile</a>
         <a href="#experience">Professional experience</a>
         <a href="#qa">QA experience</a>
+        <a href="#skills">Technical skills</a>
+        <a href="./qa-test-cases.html">QA test-case library</a>
         <a href="#about">About</a>
         <a href="#development">Development</a>
         <a href="#engineering">Engineering</a>
@@ -41,7 +46,7 @@
         <div class="actions">
           <a class="button" href="#work">Explore my work</a>
           <a class="button secondary" href="#contact">Get in touch</a>
-          <a class="button secondary" href="./resume.html">View professional CV</a>
+          <a class="button secondary" href="./resume.html">View CV · Print / Save as PDF</a>
         </div>
         <p class="hero-note">Founder-led product development · Practical testing · Creative problem-solving</p>
       </div>
@@ -120,6 +125,54 @@
       </div>
     </section>
 
+
+
+    <section id="skills" class="skills-section">
+      <div class="container">
+        <div class="section-kicker">Technical skills</div>
+        <h2>Practical skills, connected to project evidence.</h2>
+        <p class="muted section-intro">My technical skills have been developed through hands-on portfolio work and the ongoing development and testing of ChatTBM. The examples below distinguish practice-suite automation from investigations carried out in the private staging environment.</p>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <span class="capability-number">01 · TEST DESIGN</span>
+            <h3>Manual testing &amp; test documentation</h3>
+            <ul><li>Functional and exploratory workflow checks</li><li>Test conditions, test cases and expected-versus-actual results</li><li>Defect investigation, reproduction notes and retesting</li><li>Regression checks and evidence-based status reporting</li></ul>
+            <a class="project-link" href="./qa-test-plan.html">View test design and evidence ↗</a>
+          </article>
+          <article class="skill-card">
+            <span class="capability-number">02 · API &amp; BACKEND</span>
+            <h3>API and backend validation</h3>
+            <ul><li>REST API integration and request/response checks</li><li>Mocked HTTP response testing in Python practice suites</li><li>Authentication workflow investigation and OAuth retesting</li><li>Node.js application and backend troubleshooting</li></ul>
+            <a class="project-link" href="./python-testing.html">View API testing project ↗</a>
+          </article>
+          <article class="skill-card">
+            <span class="capability-number">03 · DATABASE TESTING</span>
+            <h3>SQL and data validation</h3>
+            <ul><li>PostgreSQL schema inventory and expected-migration comparison</li><li>Database identity, role and read-only access diagnostics</li><li>SQLite CRUD, constraints and isolated test databases</li><li>Data validation using synthetic test records</li></ul>
+            <a class="project-link" href="./qa-case-studies.html">View database investigation ↗</a>
+          </article>
+          <article class="skill-card">
+            <span class="capability-number">04 · PYTHON AUTOMATION</span>
+            <h3>Automated test development</h3>
+            <ul><li>Python 3.12 and pytest</li><li>Fixtures, parametrized tests and mocked HTTP responses</li><li>File handling, JSON operations and input validation</li><li>Repeatable test suites using temporary files and in-memory SQLite</li></ul>
+            <a class="project-link" href="./python-testing.html">View Python test suites ↗</a>
+          </article>
+          <article class="skill-card">
+            <span class="capability-number">05 · CI &amp; VERSION CONTROL</span>
+            <h3>GitHub workflows</h3>
+            <ul><li>Git branches, commits and pull requests</li><li>GitHub Actions workflow checks</li><li>Automated portfolio test execution</li><li>Reviewable changes and deployment verification</li></ul>
+            <a class="project-link" href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio/actions" target="_blank" rel="noopener noreferrer">View workflow history ↗</a>
+          </article>
+          <article class="skill-card">
+            <span class="capability-number">06 · WEB TECHNOLOGIES</span>
+            <h3>Web development foundations</h3>
+            <ul><li>HTML, CSS and JavaScript</li><li>Responsive web interfaces and accessibility basics</li><li>Node.js, npm and environment configuration</li><li>PostgreSQL, SQLite and REST integrations</li></ul>
+            <a class="project-link" href="https://github.com/ndibeifeanyi609-cmd/ifeanyi-portfolio" target="_blank" rel="noopener noreferrer">Explore portfolio source ↗</a>
+          </article>
+        </div>
+        <div class="skills-evidence-note"><strong>Evidence and experience level:</strong> These are practical, project-based skills rather than claims of senior-level expertise or formal QA employment. Python API, database and file/data-validation suites are isolated portfolio practice projects; ChatTBM evidence comes from private staging investigations. The portfolio records both successful checks and unresolved findings.</div>
+      </div>
+    </section>
 
     <section id="engineering" class="engineering-section">
       <div class="container">
@@ -212,7 +265,7 @@
           <article class="qa-case">
             <span class="capability-number">03 · ENVIRONMENT CONFIGURATION</span>
             <h3>TLS and staging connection diagnostics</h3>
-            <p>Investigated staging database connection failures, including TLS requirements and connection-string configuration. Updated the connection settings to require SSL and continued validating that diagnostics targeted the approved isolated copy database with a read-only login.</p>
+            <p>Investigated staging database connection failures, including TLS requirements and connection-string configuration. Updated the connection settings to require SSL. A subsequent preflight refused an unexpected database target, so the verification was not cleared. This demonstrated the importance of validating database identity, the approved isolated copy and read-only access before proceeding.</p>
             <span class="qa-evidence">Evidence: TLS requirement identified; target-validation checks used to protect staging boundaries</span>
           </article>
           <article class="qa-case">
@@ -326,10 +379,10 @@
           <div class="section-kicker">Contact &amp; opportunities</div>
           <h2>Let's talk about your next QA opportunity.</h2>
           <p class="muted">I am open to junior Software Testing &amp; QA, QA Associate and entry-level technical support opportunities, as well as suitable freelance testing projects. I bring hands-on project experience from building and validating ChatTBM, supported by seven years of customer-facing trading and sales experience.</p>
-          <a class="button" href="mailto:ndibeifeanyi609@gmail.com?subject=Software%20Testing%20%26%20QA%20Opportunity">Email me about an opportunity</a>
+          <div class="actions contact-actions">\n            <a class="button" href="mailto:ndibeifeanyi609@gmail.com?subject=Software%20Testing%20%26%20QA%20Opportunity">Email me about an opportunity</a>\n            <a class="button secondary" href="./resume.html">View CV · Print / Save as PDF</a>\n            <a class="button secondary" href="https://github.com/ndibeifeanyi609-cmd" target="_blank" rel="noopener noreferrer">GitHub profile</a>\n          </div>
           <p class="contact-email">ndibeanyi609@gmail.com</p>
           <p><a class="project-link" href="#qa">Review my QA case studies and testing evidence ↗</a></p>
-          <p><a class="project-link" href="#experience">View my professional experience ↗</a></p>
+          <p><a class="project-link" href="#experience">View my professional experience ↗</a></p>\n          <p class="profile-note">To create a PDF copy of my CV, open the CV page and use “Print / Save as PDF” in your browser.</p>
         </div>
       </div>
     </section>

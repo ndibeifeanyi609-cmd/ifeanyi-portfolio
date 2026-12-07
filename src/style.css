@@ -126,3 +126,15 @@ footer{padding:1.8rem 0;color:#9ba7bb;border-top:1px solid #202a3a;font-size:.88
 .profile-card p{color:var(--muted)}
 .profile-note{color:#98a6ba;font-size:.9rem;margin-top:1rem}
 @media(max-width:760px){.profile-grid{grid-template-columns:1fr}}
+
+
+/* Evidence-linked technical skills */
+.skills-section{background:linear-gradient(180deg,#0b111d,#080b12)}
+.skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:2rem}
+.skill-card{padding:1.5rem;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,#111a2a,#0c1220)}
+.skill-card h3{margin:1rem 0 .7rem;font-size:1.2rem}
+.skill-card ul{padding-left:1.2rem;color:var(--muted)}
+.skill-card li{margin:.45rem 0}
+.skills-evidence-note{margin-top:1.5rem;padding:1.2rem 1.4rem;border-left:3px solid var(--accent);background:#101725;color:#b9c2d2;border-radius:0 12px 12px 0}
+.skills-evidence-note strong{color:#f4f6fb}
+@media(max-width:760px){.skills-grid{grid-template-columns:1fr}}
