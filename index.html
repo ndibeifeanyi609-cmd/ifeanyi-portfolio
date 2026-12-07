@@ -262,7 +262,7 @@
           <article class="qa-case">
             <span class="capability-number">03 · ENVIRONMENT CONFIGURATION</span>
             <h3>TLS and staging connection diagnostics</h3>
-            <p>Investigated staging database connection failures, including TLS requirements and connection-string configuration. Updated the connection settings to require SSL and continued validating that diagnostics targeted the approved isolated copy database with a read-only login.</p>
+            <p>Investigated staging database connection failures, including TLS requirements and connection-string configuration. Updated the connection settings to require SSL. A subsequent preflight refused an unexpected database target, so the verification was not cleared. This demonstrated the importance of validating database identity, the approved isolated copy and read-only access before proceeding.</p>
             <span class="qa-evidence">Evidence: TLS requirement identified; target-validation checks used to protect staging boundaries</span>
           </article>
           <article class="qa-case">
