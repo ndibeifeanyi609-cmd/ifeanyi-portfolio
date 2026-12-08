@@ -68,17 +68,39 @@
       <p>Community consultation and feedback will be important in shaping future development.</p>
     </section>
     <section>
-      <h2>5. Technical Approach</h2>
-      <p>The project is at the concept and wireframe stage. The proposed development approach includes:</p>
+      <h2>5. Technical Approach and Privacy-by-Design</h2>
+      <p>The project is at the concept and wireframe stage. The first version is intended to be a web-based educational and governance resource, not a clinical system or a repository for patient records. Privacy is the primary design priority.</p>
+      <h3>Proposed web architecture</h3>
       <ul>
-        <li>Developing an accessible, open-source digital resource.</li>
-        <li>Organising guidance and practical templates into clear sections.</li>
-        <li>Prioritising privacy-conscious design.</li>
-        <li>Using synthetic or non-identifiable information for demonstrations and testing where appropriate.</li>
-        <li>Testing usability, accessibility and the clarity of the resources.</li>
-        <li>Improving the toolkit through feedback and iteration.</li>
+        <li>Build an accessible, mobile-friendly web experience using a maintainable open-source frontend, with a lightweight backend only if a clearly justified feature requires one.</li>
+        <li>Begin with static hosting and public guidance materials where possible, reducing the need to collect or store visitor information.</li>
+        <li>Use a database only for necessary, non-sensitive configuration or content that cannot reasonably be served as static resources.</li>
+        <li>Keep the project open source so that its guidance, design decisions and limitations can be reviewed.</li>
       </ul>
-      <p>The intention is to make the resource publicly accessible and useful to communities and organisations.</p>
+      <h3>Data minimisation and sensitive information</h3>
+      <ul>
+        <li>Do not collect, store or process identifiable patient mental-health records, clinical histories or private counselling conversations in the initial toolkit.</li>
+        <li>Avoid unnecessary accounts, personal-data forms and visitor tracking. Do not ask visitors for names, phone numbers or mental-health histories to access educational resources.</li>
+        <li>Collect only information that is demonstrably necessary for a defined feature, and explain its purpose before any collection.</li>
+        <li>Use synthetic test data for development, demonstrations and automated checks. Do not place real health records or other sensitive personal information in source control, public demonstrations or test environments.</li>
+        <li>If a future use case genuinely requires information that could identify a person, assess whether it can be avoided or reduced first; any proposed anonymisation or pseudonymisation would require a realistic assessment of re-identification risk.</li>
+      </ul>
+      <h3>Consent, community governance and transparency</h3>
+      <ul>
+        <li>Explain consent in accessible language and make clear that an individual's consent and a community's governance or oversight decisions are distinct considerations.</li>
+        <li>Design guidance so that consent choices are not presented as something that can be bypassed by an organisation or technical workflow.</li>
+        <li>Clearly describe what the toolkit does and does not do: it provides educational and governance resources; it does not itself grant legal consent, determine community authority, or control external medical databases.</li>
+      </ul>
+      <h3>Security and quality assurance</h3>
+      <ul>
+        <li>Plan for HTTPS/TLS for connections between the browser and any future service, and between services and a database if one is introduced.</li>
+        <li>Where storage is justified, specify encryption for stored data and backups, separate key management, least-privilege access and appropriate retention and deletion rules before implementation.</li>
+        <li>Keep sensitive personal information out of application logs, analytics and error reports; restrict any future sensitive attachments rather than making them publicly accessible.</li>
+        <li>Validate privacy requirements through documented design reviews, manual checks and appropriate automated tests, including checks that the public resource does not request unnecessary personal information.</li>
+        <li>Test usability and accessibility with feedback gathered through a privacy-conscious process, then refine the resource.</li>
+      </ul>
+      <p><strong>Scope boundary:</strong> These are proposed requirements, not implemented safeguards. No patient-data database, user accounts, encryption keys, storage controls or privacy tests have been configured or independently verified. The initial toolkit is not intended to enforce consent or manage data held by external health providers.</p>
+      <p>The intention is to make the resource publicly accessible and useful to communities and organisations while avoiding the creation of a new store of sensitive mental-health information.</p>
     </section>
     <section>
       <h2>6. Expected Public Benefit</h2>
