@@ -61,40 +61,129 @@
       <p>These are proposed components, not completed features.</p>
     </section>
     <section>
-      <h2>4. Community Participation</h2>
-      <p>Community participation is central to the project's direction.</p>
-      <p>The intention is to develop resources that respond to the needs and experiences of the people they are intended to serve.</p>
-      <p>The proposed approach will seek to make the toolkit understandable, accessible and adaptable, rather than treating communities as passive recipients of technical solutions.</p>
-      <p>Community consultation and feedback will be important in shaping future development.</p>
-    </section>
-    <section>
-      <h2>5. Technical Approach</h2>
-      <p>The project is at the concept and wireframe stage. The proposed development approach includes:</p>
+      <h2>4. Community Participation and Accountability</h2>
+      <p>Community participation is central to the project's direction. The toolkit should be shaped with affected communities and relevant community organisations, not designed on their behalf without meaningful input. No community consultation or co-design is claimed as completed at this stage.</p>
+      <h3>Proposed participation process</h3>
+      <ol>
+        <li><strong>Listen before designing:</strong> Begin by identifying relevant community groups, local organisations and people with lived experience who are willing to advise on the problem, language, accessibility needs and risks. Participation must be voluntary.</li>
+        <li><strong>Agree safe ways to participate:</strong> Explain the purpose, scope, limits and intended use of feedback before engagement. Do not ask participants to disclose diagnoses, treatment histories, counselling conversations or other sensitive health details.</li>
+        <li><strong>Co-design priorities:</strong> Invite participants to review the proposed guidance, consent explanations, privacy materials and governance templates. Record which recommendations are accepted, deferred or not adopted, with reasons.</li>
+        <li><strong>Review and improve:</strong> Return revised materials to participating advisers for feedback where feasible. Make it possible to raise concerns or withdraw from future participation without pressure.</li>
+        <li><strong>Report back:</strong> Publish an accessible summary of what was heard, what changed as a result, unresolved concerns and the limits of the project.</li>
+      </ol>
+      <h3>Accountability principles</h3>
       <ul>
-        <li>Developing an accessible, open-source digital resource.</li>
-        <li>Organising guidance and practical templates into clear sections.</li>
-        <li>Prioritising privacy-conscious design.</li>
-        <li>Using synthetic or non-identifiable information for demonstrations and testing where appropriate.</li>
-        <li>Testing usability, accessibility and the clarity of the resources.</li>
-        <li>Improving the toolkit through feedback and iteration.</li>
+        <li><strong>Respect and inclusion:</strong> Use clear language and consider language, disability, connectivity and access barriers when choosing engagement methods.</li>
+        <li><strong>Community influence:</strong> Make clear which decisions are open to community input and how that input will affect project priorities. Do not present consultation as community control unless decision-making authority has actually been agreed.</li>
+        <li><strong>Data minimisation:</strong> Gather only the minimum feedback information needed. Prefer anonymous or non-identifying feedback where practical, and explain any limits to confidentiality.</li>
+        <li><strong>Transparency:</strong> Explain who is organising the engagement, how notes or feedback will be used, who can access them and when they will be deleted.</li>
+        <li><strong>Fair participation:</strong> Explore appropriate recognition, accessibility support or compensation for substantial contributions if resources and arrangements permit; do not imply funding or payment has already been secured.</li>
+        <li><strong>Safeguarding:</strong> Avoid collecting personal health stories as project evidence. If a discussion raises distress or a safeguarding concern, pause the activity and follow an appropriate, locally informed referral or support process rather than attempting to provide clinical care.</li>
       </ul>
-      <p>The intention is to make the resource publicly accessible and useful to communities and organisations.</p>
+      <p><strong>Current status:</strong> This is a proposed engagement and accountability approach. Community partners, advisers, consultation methods and governance arrangements have not yet been confirmed. They will need to be developed with participants and, if selected, the Mozilla Track I host organisation.</p>
     </section>
     <section>
-      <h2>6. Expected Public Benefit</h2>
-      <p>The project aims to:</p>
-      <ul><li>Improve understanding of mental-health data rights.</li><li>Support more informed conversations about consent and privacy.</li><li>Encourage community participation in data governance.</li><li>Provide practical resources that organisations and communities can adapt.</li><li>Contribute to more transparent and accountable approaches to mental-health data use.</li></ul>
+      <h2>5. Technical Approach and Privacy-by-Design</h2>
+      <p>The project is at the concept and wireframe stage. The first version is intended to be a web-based educational and governance resource, not a clinical system or a repository for patient records. Privacy is the primary design priority.</p>
+      <h3>Proposed web architecture</h3>
+      <ul>
+        <li>Build an accessible, mobile-friendly web experience using a maintainable open-source frontend, with a lightweight backend only if a clearly justified feature requires one.</li>
+        <li>Begin with static hosting and public guidance materials where possible, reducing the need to collect or store visitor information.</li>
+        <li>Use a database only for necessary, non-sensitive configuration or content that cannot reasonably be served as static resources.</li>
+        <li>Keep the project open source so that its guidance, design decisions and limitations can be reviewed.</li>
+      </ul>
+      <h3>Data minimisation and sensitive information</h3>
+      <ul>
+        <li>Do not collect, store or process identifiable patient mental-health records, clinical histories or private counselling conversations in the initial toolkit.</li>
+        <li>Avoid unnecessary accounts, personal-data forms and visitor tracking. Do not ask visitors for names, phone numbers or mental-health histories to access educational resources.</li>
+        <li>Collect only information that is demonstrably necessary for a defined feature, and explain its purpose before any collection.</li>
+        <li>Use synthetic test data for development, demonstrations and automated checks. Do not place real health records or other sensitive personal information in source control, public demonstrations or test environments.</li>
+        <li>If a future use case genuinely requires information that could identify a person, assess whether it can be avoided or reduced first; any proposed anonymisation or pseudonymisation would require a realistic assessment of re-identification risk.</li>
+      </ul>
+      <h3>Consent, community governance and transparency</h3>
+      <ul>
+        <li>Explain consent in accessible language and make clear that an individual's consent and a community's governance or oversight decisions are distinct considerations.</li>
+        <li>Design guidance so that consent choices are not presented as something that can be bypassed by an organisation or technical workflow.</li>
+        <li>Clearly describe what the toolkit does and does not do: it provides educational and governance resources; it does not itself grant legal consent, determine community authority, or control external medical databases.</li>
+      </ul>
+      <h3>Security and quality assurance</h3>
+      <ul>
+        <li>Plan for HTTPS/TLS for connections between the browser and any future service, and between services and a database if one is introduced.</li>
+        <li>Where storage is justified, specify encryption for stored data and backups, separate key management, least-privilege access and appropriate retention and deletion rules before implementation.</li>
+        <li>Keep sensitive personal information out of application logs, analytics and error reports; restrict any future sensitive attachments rather than making them publicly accessible.</li>
+        <li>Validate privacy requirements through documented design reviews, manual checks and appropriate automated tests, including checks that the public resource does not request unnecessary personal information.</li>
+        <li>Test usability and accessibility with feedback gathered through a privacy-conscious process, then refine the resource.</li>
+      </ul>
+      <p><strong>Scope boundary:</strong> These are proposed requirements, not implemented safeguards. No patient-data database, user accounts, encryption keys, storage controls or privacy tests have been configured or independently verified. The initial toolkit is not intended to enforce consent or manage data held by external health providers.</p>
+      <p>The intention is to make the resource publicly accessible and useful to communities and organisations while avoiding the creation of a new store of sensitive mental-health information.</p>
+
+      <h3>Project risks and proposed mitigations</h3>
+      <ul>
+        <li><strong>Exposure of sensitive mental-health information:</strong> Keep the initial toolkit educational and governance-focused; do not collect patient records or personal health histories. Use synthetic examples and review any proposed data collection before introducing it.</li>
+        <li><strong>Unclear or misleading consent guidance:</strong> Use plain-language explanations, distinguish individual consent from community governance, and seek review from relevant community advisers and qualified subject-matter contributors before publication. State that toolkit materials are educational and not legal or clinical advice.</li>
+        <li><strong>Tokenistic or extractive community participation:</strong> Agree engagement expectations with participants, explain how feedback will be used, document decisions and report back. Do not describe consultation as community control unless decision-making authority has genuinely been agreed.</li>
+        <li><strong>Distress or safeguarding concerns during engagement:</strong> Avoid asking people to recount personal health experiences. Make participation voluntary, allow people to pause or withdraw, and agree an appropriate locally informed response process before any engagement activity.</li>
+        <li><strong>Exclusion due to language, disability or connectivity barriers:</strong> Use accessible language, mobile-friendly and low-bandwidth formats, and seek feedback on accessibility from intended users.</li>
+        <li><strong>Security weaknesses in future features:</strong> Prefer static public resources and avoid accounts or storage unless justified. Before adding interactive features or data storage, conduct a threat and privacy review, define access and retention controls, and test them before release.</li>
+        <li><strong>Overstating project readiness or impact:</strong> Label the toolkit as proposed until built and evaluated. Publish limitations, distinguish plans from completed work, and report only evidence actually gathered.</li>
+      </ul>
+      <p><strong>Risk governance:</strong> These risks and mitigations are an initial planning register, not evidence that risks have been eliminated. They should be reviewed with community advisers and, if selected, the Mozilla Track I host organisation. New risks and mitigation owners should be recorded as the project scope and engagement approach develop.</p>
+    </section>
+    <section>
+      <h2>6. Expected Public Benefit and Success Indicators</h2>
+      <p>The project aims to make mental-health data governance concepts easier to understand and discuss, and to provide adaptable resources that support meaningful community participation. Success should be assessed by usefulness, clarity, accessibility and evidence that community input influenced the resource—not simply by website traffic or the number of downloads.</p>
+      <h3>Proposed outcomes and indicators</h3>
+      <ul>
+        <li><strong>Clearer understanding of data rights:</strong> Test whether intended readers can explain key ideas about consent, access, use and privacy in their own words using short, voluntary comprehension activities.</li>
+        <li><strong>More useful consent and privacy guidance:</strong> Gather structured feedback on whether the explanations are understandable, relevant and practical, and document revisions made in response.</li>
+        <li><strong>Meaningful community influence:</strong> Maintain a transparent feedback-and-response log showing which community recommendations shaped the toolkit, which were deferred or not adopted, and why.</li>
+        <li><strong>Accessible public resources:</strong> Review the website and materials for mobile usability, plain language, accessibility barriers and low-bandwidth access; record issues found and improvements made.</li>
+        <li><strong>Reusable governance materials:</strong> Assess whether community groups or organisations can understand and adapt the templates through feedback or documented pilot use, where such pilots are agreed and feasible.</li>
+        <li><strong>Privacy-conscious operation:</strong> Verify that the initial resource does not request unnecessary sensitive health information, and document any data collected, its purpose, retention and deletion arrangements.</li>
+      </ul>
+      <h3>How evaluation will be carried out</h3>
+      <p>Evaluation methods may include voluntary usability sessions, brief comprehension checks, structured feedback forms that avoid collecting health histories, accessibility reviews and a public change log. Participation will be voluntary, and feedback collection will follow the project's data-minimisation approach.</p>
+      <p>Targets, participant groups and evaluation methods should be agreed with community advisers and, if selected, the Mozilla Track I host organisation before formal testing. No evaluation results, community adoption or measured impact are claimed at the concept stage.</p>
+      <p><strong>Intended public benefit:</strong> Improve understanding of mental-health data rights, support informed conversations about consent and privacy, encourage community participation in governance, and offer practical resources that communities and organisations can adapt.</p>
     </section>
     <section>
       <h2>7. Founder Profile</h2>
-      <p>I am a technology product builder with practical experience in software testing, quality assurance, product development and technical problem-solving.</p>
-      <p>I am the founder of ChatTBM, an AI-powered content and productivity assistant currently in its staging and testing phase.</p>
-      <p>My work on ChatTBM has provided practical experience in:</p>
-      <ul><li>Functional testing and test planning.</li><li>Identifying, documenting and investigating software issues.</li><li>API integration and troubleshooting.</li><li>Database diagnostics and validation.</li><li>Working with GitHub and development workflows.</li><li>Collecting and considering feedback from private testers.</li></ul>
-      <p>I am applying these technical and product-development experiences to a project that explores the relationship between technology, privacy, data rights and community participation.</p>
+      <p>I am a software QA-focused digital product builder developing a stronger professional focus in Responsible AI and Privacy Engineering. My practical foundation is project-based software testing and quality assurance, supported by hands-on product development and technical investigation.</p>
+      <p>I am the founder of ChatTBM, an AI-powered content and productivity assistant currently in private staging and testing. Through this work, I have developed practical experience in:</p>
+      <ul><li>Functional testing, test planning and workflow validation.</li><li>Identifying, documenting, investigating and retesting software issues.</li><li>API integration, authentication troubleshooting and backend diagnostics.</li><li>Database schema checks, read-only access validation and environment-boundary checks.</li><li>Using GitHub branches, commits and pull-request workflows.</li><li>Gathering and considering feedback from private testers.</li></ul>
+      <p>Alongside this QA foundation, I am developing my knowledge of privacy-by-design, data minimisation, consent, transparency, responsible AI system boundaries and community-centred data governance. My current work in these areas is architecture, research and project documentation; it should not be read as evidence of deployed privacy controls, a completed toolkit, or formal employment as a privacy engineer.</p>
+      <p>I am bringing this combination of quality-focused product experience and developing privacy-governance knowledge to the proposed Community-Controlled Mental Health Data Governance Toolkit. The project is intended to help communities participate meaningfully in decisions about mental-health data, while recognising that community consultation and co-design are essential next steps rather than completed activities.</p>
     </section>
     <section>
-      <h2>8. Proposed Fellowship Timeline</h2>
+      <h2>8. Open-Source Governance and Sustainability</h2>
+      <p>The toolkit is intended to be a public-interest resource that others can inspect, adapt and improve. Its open-source approach should include clear licensing, transparent contribution practices, accessible documentation and a realistic maintenance plan.</p>
+      <h3>Proposed licensing approach</h3>
+      <ul>
+        <li>Consider an OSI-approved permissive licence such as the MIT License for original source code, subject to final review and confirmation of ownership and third-party dependencies.</li>
+        <li>Consider Creative Commons Attribution 4.0 (CC BY 4.0) for original written guidance and educational materials, so communities and organisations can reuse and adapt them with attribution.</li>
+        <li>Identify third-party content, images, fonts and dependencies separately, preserve their licence notices and do not include materials unless their reuse terms are clear.</li>
+        <li>Publish the final licence choices and a plain-language explanation in the repository before inviting external contributions.</li>
+      </ul>
+      <h3>Transparent contribution and decision-making</h3>
+      <ul>
+        <li>Provide a README explaining the project's purpose, scope, current status, setup and contribution process.</li>
+        <li>Use public issues and pull requests to propose changes, discuss feedback and record decisions, while avoiding publication of sensitive personal information.</li>
+        <li>Publish a code of conduct and contribution guidance that encourage respectful participation and explain how concerns are handled.</li>
+        <li>Document who maintains the project and how community recommendations are considered; do not imply that contributors or community advisers have formal governance authority unless that arrangement is agreed.</li>
+        <li>Keep a changelog and record significant changes to guidance, including reasons for revisions.</li>
+      </ul>
+      <h3>Maintenance and sustainability</h3>
+      <ul>
+        <li>Prefer a low-maintenance architecture and avoid collecting personal data or operating unnecessary backend services.</li>
+        <li>Document routine maintenance tasks, dependency updates, accessibility reviews, issue triage and security reporting procedures before public launch.</li>
+        <li>Identify potential maintainers and community or civil-society collaborators through the fellowship and consultation process; no maintainer or partner commitment is currently confirmed.</li>
+        <li>Plan for continuity through clear documentation, reproducible publishing steps and a handover process if the original maintainer becomes unavailable.</li>
+        <li>Review whether the project remains useful and safe to maintain, and communicate honestly if active maintenance pauses.</li>
+      </ul>
+      <p><strong>Current status:</strong> These are proposed governance and sustainability arrangements. No licence has yet been selected or applied, no external contribution process has been opened, and no long-term maintainer or funding commitment is confirmed.</p>
+    </section>
+    <section>
+      <h2>9. Proposed Fellowship Timeline</h2>
       <p>The following high-level milestones reflect the timeline submitted in my Mozilla Fellowship Letter of Intent. All proposed milestones and deliverables are subject to potential revision in consultation with Mozilla and/or the Track I host organisation if selected.</p>
       <h3>Quarter 1 · June–August 2027: Research and Community Engagement</h3>
       <ul>
@@ -121,7 +210,7 @@
       </ul>
     </section>
     <section>
-      <h2>9. Project Status and Next Steps</h2>
+      <h2>10. Project Status and Next Steps</h2>
       <p>This project is currently at the concept and wireframe stage. The toolkit has not yet been built, and community consultation has not been represented as completed work.</p>
       <p>Slum and Rural Health Initiative (SRHIN) has been contacted to explore whether the proposed project aligns with its priorities and whether a host collaboration may be possible. No partnership or host commitment has been confirmed.</p>
       <p>The next steps are to refine the project scope, explore community needs, develop an initial prototype, and seek feedback to guide its development.</p>

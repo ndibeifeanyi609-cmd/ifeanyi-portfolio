@@ -138,3 +138,15 @@ footer{padding:1.8rem 0;color:#9ba7bb;border-top:1px solid #202a3a;font-size:.88
 .skills-evidence-note{margin-top:1.5rem;padding:1.2rem 1.4rem;border-left:3px solid var(--accent);background:#101725;color:#b9c2d2;border-radius:0 12px 12px 0}
 .skills-evidence-note strong{color:#f4f6fb}
 @media(max-width:760px){.skills-grid{grid-template-columns:1fr}}
+
+
+/* Engineering and Responsible AI sections */
+.engineering-section{background:linear-gradient(180deg,#0b111d,#080b12)}
+.engineering-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:2rem}
+.engineering-card{min-width:0;padding:1.5rem;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,#111a2a,#0c1220)}
+.engineering-card h3{margin:1rem 0 .65rem;font-size:1.2rem}
+.engineering-card p{color:var(--muted)}
+.engineering-note{margin-top:1.5rem;padding:1.2rem 1.4rem;border-left:3px solid var(--accent);border-radius:0 12px 12px 0;background:#101725;color:#b9c2d2}
+.hero h1{font-size:clamp(2.35rem,6.5vw,5.4rem);overflow-wrap:break-word}
+@media(max-width:760px){.engineering-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.hero h1{font-size:clamp(2.15rem,9vw,3.3rem)}}
