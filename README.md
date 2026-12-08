@@ -1,6 +1,10 @@
 # Ifeanyi Ndibe — Portfolio
 
-Personal portfolio showcasing software development, digital product building, software testing, web projects and brand identity.
+Personal portfolio showcasing public-interest technology, software development, digital product building, software testing, web projects and brand identity.
+
+## Public-interest technology
+
+- **Community Data Rights Toolkit** — proposed open-source Community-Controlled Mental Health Data Governance Toolkit focused on informed consent, privacy, transparent access and community oversight for underserved and rural communities in Nigeria. Proposal stage; implementation and host activities are not claimed as completed. [Project brief](./mozilla-fellowship.html).
 
 ## Featured work
 
