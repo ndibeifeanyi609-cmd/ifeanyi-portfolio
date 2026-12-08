@@ -1,6 +1,6 @@
 # Ifeanyi Ndibe — Portfolio
 
-Personal portfolio showcasing software development, digital product building, software testing, web projects and brand identity.
+Personal portfolio showcasing software quality assurance, developing interests in Responsible AI and Privacy Engineering, digital product development and selected design work.
 
 ## Featured work
 
@@ -13,6 +13,8 @@ Independent and concept projects are labelled clearly. ChatTBM is an active deve
 
 ## Professional focus
 
+- **Software QA:** Primary practical career foundation, including staging workflow validation, test documentation, defect investigation, authentication checks and backend diagnostics.
+- **Responsible AI and Privacy Engineering:** Developing specialisations explored through privacy-by-design architecture, data minimisation, transparency, consent, data governance and AI-provider boundary design. Current evidence is project-design and documentation work, not deployed controls or formal specialist employment.
 - **Software development:** HTML, CSS, JavaScript, Node.js, Python, API integration, PostgreSQL fundamentals, Git and GitHub.
 - **Python testing tools:** Python 3.12, pytest, requests-mock, pytest-html, pytest-cov and SQLite for portfolio test suites.
 - **Software testing and QA:** staging validation, authentication workflow checks, issue investigation and feedback-led improvements.
