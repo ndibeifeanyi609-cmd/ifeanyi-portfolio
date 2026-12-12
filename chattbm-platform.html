@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ChatTBM platform case study: a live Gemini-powered AI assistant and modular framework being developed by Ifeanyi Ndibe.">
+  <meta name="theme-color" content="#080b12">
+  <title>ChatTBM Platform | Ifeanyi Ndibe</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header>
+    <div class="container navbar">
+      <a class="brand" href="./index.html">IFEANYI NDIBE</a>
+      <nav aria-label="Main navigation">
+        <a href="./index.html#profile">Profile</a>
+        <a href="./index.html#work">Selected work</a>
+        <a href="./index.html#qa">QA experience</a>
+        <a href="./index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="eyebrow">Featured product · Founder-led AI engineering</div>
+        <h1>ChatTBM is more than a chatbot.</h1>
+        <p class="hero-copy">ChatTBM (Chat The Boogeyman) is a Gemini-powered AI assistant and modular software platform being developed to help people create, learn, research, solve problems and work more effectively. Its ambition extends beyond a single chat screen: the product is being structured around reusable intelligence, user-aware services, controlled data ownership and future application capabilities.</p>
+        <div class="actions">
+          <a class="button" href="https://chattbm-staging-website.onrender.com/" target="_blank" rel="noopener noreferrer">Open staging experience</a>
+          <a class="button secondary" href="./index.html">Back to portfolio</a>
+        </div>
+        <p class="hero-note">Founder &amp; Product Builder: Ifeanyi Ndibe · Active development and staging · Not a public production launch</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-kicker">Product overview</div>
+        <h2>An AI assistant platform with a wider product vision.</h2>
+        <p class="muted">ChatTBM is being built for creators, freelancers, small businesses and people who need practical AI assistance. The initial market focus is Nigeria and Africa, with an ambition to serve a wider international audience. The product direction combines accessible AI assistance with a framework that can support more specialised workflows over time.</p>
+        <div class="capability-grid">
+          <article class="capability"><span class="capability-number">01 · LIVE AI</span><h3>Gemini-powered responses</h3><p>Live Google Gemini API integration powers assistant responses. The codebase places provider-specific execution behind an AI Provider Boundary rather than coupling the whole application to a provider SDK.</p></article>
+          <article class="capability"><span class="capability-number">02 · CONVERSATION</span><h3>Chat and response streaming</h3><p>The assistant supports response generation and streaming paths. The application includes authenticated conversation workflows and saved conversation history for signed-in users.</p></article>
+          <article class="capability"><span class="capability-number">03 · USER CONTEXT</span><h3>Memory, profile and context</h3><p>Dedicated framework foundations define user memory, profile information and interaction context as distinct areas with their own boundaries and ownership responsibilities.</p></article>
+          <article class="capability"><span class="capability-number">04 · LEARNING</span><h3>Learning foundations</h3><p>Learning objects, lifecycle, persistence, registry and integration foundations are part of the canonical architecture, providing a base for future learning-aware experiences.</p></article>
+          <article class="capability"><span class="capability-number">05 · INTELLIGENCE</span><h3>Forecasting and evaluation</h3><p>Forecast and evaluation domains are represented in the framework, with dedicated objects, lifecycle, persistence, registry and integration responsibilities.</p></article>
+          <article class="capability"><span class="capability-number">06 · EXTENSIBILITY</span><h3>Software-building assistance</h3><p>The architecture includes a Software-Building Assistant capability intended to support software creation workflows above the shared assistant and AI execution foundations.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-kicker">Platform capability map</div>
+        <h2>Designed as connected systems, not disconnected features.</h2>
+        <div class="engineering-grid">
+          <article class="engineering-card"><span class="capability-number">AI ENGINEERING</span><h3>Provider abstraction and assistant orchestration</h3><p>AI Provider Boundary, Gemini provider integration, AI engine and assistant engine separate provider execution from higher-level assistant behavior. The provider boundary normalises responses and controlled failures and supports generation and streaming interfaces.</p></article>
+          <article class="engineering-card"><span class="capability-number">IDENTITY &amp; ACCESS</span><h3>Authentication and user identity</h3><p>Application work includes account authentication, session handling and Google OAuth sign-in. User identity is carried into protected interaction workflows so user-owned resources can be handled through authenticated boundaries.</p></article>
+          <article class="engineering-card"><span class="capability-number">CONVERSATION SYSTEMS</span><h3>Conversation continuity</h3><p>Conversation history is a separate product concern from personal Memory. The application supports signed-in users viewing recent conversations and reopening saved conversations; the framework also defines conversation and context boundaries.</p></article>
+          <article class="engineering-card"><span class="capability-number">PERSONALISATION</span><h3>Memory, profile and learning</h3><p>These domains are architected as separate responsibilities. Their presence in the codebase and canonical framework does not mean every cross-session personalisation or learning experience has completed end-to-end live verification.</p></article>
+          <article class="engineering-card"><span class="capability-number">INTELLIGENCE SERVICES</span><h3>Forecasting, evaluation and orchestration</h3><p>Dedicated foundations provide a structured path for forecasting and evaluating outputs, with intelligence orchestration intended to coordinate capabilities through controlled integration points.</p></article>
+          <article class="engineering-card"><span class="capability-number">MULTIMODAL &amp; VOICE</span><h3>Attachments and voice direction</h3><p>The repository contains image, PDF and text attachment request handling, as well as a Gemini speech-to-text provider implementation. Availability and reliability of each end-user workflow must be confirmed separately in the live staging product.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-kicker">Architecture and engineering</div>
+        <h2>A modular framework built for controlled growth.</h2>
+        <p class="muted">ChatTBM is not being approached as a collection of unrelated API calls. Its blueprint and contract establish a common development model for canonical objects, domain ownership, identity, lifecycle, persistence, registries, boundaries, cross-domain references and failure handling.</p>
+        <div class="engineering-grid">
+          <article class="engineering-card"><h3>Domain ownership</h3><p>Each canonical domain is responsible for its own state and authoritative objects. Other components interact through approved boundaries rather than taking over another domain's responsibilities.</p></article>
+          <article class="engineering-card"><h3>Identity and lifecycle</h3><p>Stable identity, controlled state transitions, duplicate handling and conflict behavior are explicit architectural concerns rather than incidental implementation details.</p></article>
+          <article class="engineering-card"><h3>Persistence and registries</h3><p>Durable state and authoritative lookup are intended to remain behind domain-owned components, preserving ownership and consistency across operations.</p></article>
+          <article class="engineering-card"><h3>Failure-aware integration</h3><p>Invalid input, missing dependencies, ownership violations, conflicts, provider failures and unexpected errors are treated as distinct conditions that require controlled handling.</p></article>
+        </div>
+        <div class="toolkit">
+          <h3>Core technical areas</h3>
+          <ul class="tag-list">
+            <li>Google Gemini API</li><li>Node.js</li><li>JavaScript</li><li>Express</li><li>PostgreSQL</li><li>REST APIs</li><li>Google OAuth</li><li>Streaming responses</li><li>Domain boundaries</li><li>Persistence</li><li>GitHub</li><li>GitHub Actions</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-kicker">Capability and evidence status</div>
+        <h2>Ambitious scope, honest evidence.</h2>
+        <p class="muted">The platform vision is broad. The portfolio must also be precise about what is live, what is implemented in the repository, and what remains under development or verification.</p>
+        <div class="engineering-grid">
+          <article class="engineering-card"><span class="capability-number">LIVE · USER CONFIRMED</span><h3>Gemini-powered assistant</h3><p>The user confirms that live Gemini API responses are running and that they are paying for Gemini API usage. The repository contains Gemini provider integration and assistant execution paths.</p></article>
+          <article class="engineering-card"><span class="capability-number">LIVE WORKFLOW · CODE + PRODUCT EVIDENCE</span><h3>Sign-in and saved conversations</h3><p>Sign-in, Gemini responses and signed-in conversation history/reopening are identified as verified live website workflows in the current assistant-engine product notes.</p></article>
+          <article class="engineering-card"><span class="capability-number">FRAMEWORK FOUNDATION</span><h3>Memory, profile, context, learning, forecast and evaluation</h3><p>These are substantial architectural and codebase foundations. Do not interpret their existence as proof that every end-user workflow is fully enabled, persisted and verified in the live product.</p></article>
+          <article class="engineering-card"><span class="capability-number">IMPLEMENTATION PRESENT · LIVE VERIFICATION REQUIRED</span><h3>Voice and attachments</h3><p>Provider and request-handling code exists. Each supported format, device path, user experience and production-level reliability still requires its own verification.</p></article>
+          <article class="engineering-card"><span class="capability-number">PRODUCT CAPABILITY · DEVELOPMENT</span><h3>Software-Building Assistant</h3><p>The framework recognises this as an application capability. Specific code execution, deployment, release distribution or external-system actions must not be presented as available without separate implementation and proof.</p></article>
+          <article class="engineering-card"><span class="capability-number">ROADMAP / FUTURE EXPANSION</span><h3>Broader assistant ecosystem</h3><p>Additional providers, specialised skills, research workflows, applications and other consumers can extend the platform through the documented architecture and approval process.</p></article>
+        </div>
+        <p class="engineering-note">Status is intentionally layered: live means a user workflow has been confirmed; implementation means code or framework foundations exist; planned means the capability is part of the product direction but is not being claimed as released. The product remains in staging and active development.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-kicker">Founder role</div>
+        <h2>Product vision, technical development and quality practice.</h2>
+        <p class="muted">As founder and product builder, I shape ChatTBM's product direction, define capability priorities, work through application and backend development, integrate AI services, maintain architecture and roadmap documentation, and investigate product behavior through staging tests. I use tester feedback and engineering evidence to guide iteration.</p>
+        <p class="muted">This work has developed practical experience across AI product engineering, software architecture, backend/API workflows, authentication, database diagnostics, software testing and technical documentation. It is founder-led project experience, not a claim of a public production launch or a large engineering team.</p>
+        <div class="actions"><a class="button secondary" href="./index.html#qa">View QA case studies</a><a class="button secondary" href="https://github.com/ndibeifeanyi609-cmd/ChatTBM-v3" target="_blank" rel="noopener noreferrer">ChatTBM source repository</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-content"><span>© Ifeanyi Ndibe</span><span>ChatTBM · AI product engineering</span></div></footer>
+</body>
+</html>
