@@ -168,8 +168,8 @@ test("QA execution report records evidence-based outcomes and current CI and Pag
     "AUTH-001", "Passed on retest", "DB-001", "Failed · Finding open",
     "DB-002", "Diagnostic confirmed", "TLS-001", "Blocked · Preflight not cleared",
     "UAT-001", "Qualitative feedback collected", "WEB-CI-001",
-    "Latest run #211", "WEB-PUB-001", "Latest run #89",
-    "b79db815945fa9645cd1b512709345095917a7a2", "AUTH-002", "Not executed",
+    "Latest run #213", "WEB-PUB-001", "Latest run #91",
+    "82407c3ca5ed8e63a39a4aa5b21fba6785d465d7", "AUTH-002", "Not executed",
     "This report summarises recorded evidence; it does not claim a new test run"
   ]) assert.ok(executionReport.includes(phrase), `Missing execution-report detail: ${phrase}`);
   assert.match(html, /qa-test-execution\.html/);
