@@ -63,6 +63,16 @@ def test_rejects_invalid_csv_data(tmp_path, content, message):
         summarize_sales_csv(path)
 
 
+def test_rejects_duplicate_column_headers(tmp_path):
+    path = write_csv(
+        tmp_path,
+        "category,amount,amount\nFood,10,99\n",
+    )
+
+    with pytest.raises(ValueError, match="duplicate column headers"):
+        summarize_sales_csv(path)
+
+
 def test_empty_csv_with_headers_returns_empty_summary(tmp_path):
     path = write_csv(tmp_path, "category,amount\n")
 
