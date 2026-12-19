@@ -17,6 +17,9 @@ def summarize_sales_csv(path):
 
     with Path(path).open("r", encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle)
+        if len(reader.fieldnames) != len(set(reader.fieldnames)):
+            raise ValueError("CSV must not contain duplicate column headers")
+
         required = {"category", "amount"}
         if reader.fieldnames is None or not required.issubset(reader.fieldnames):
             raise ValueError("CSV must contain category and amount columns")
