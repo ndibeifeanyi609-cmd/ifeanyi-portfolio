@@ -78,7 +78,7 @@ jobs:
         run: >-
           python -m pytest -v python-tests python-api-testing python-db-testing python-file-testing python-data-processing
           --cov=api_client --cov=db_client --cov=file_utils --cov=data_validation --cov=csv_report
-          --cov-report=term-missing --cov-report=html:python-coverage-html
+          --cov-branch --cov-report=term-missing --cov-report=html:python-coverage-html
 
       - name: Upload Python coverage report
         if: always()
