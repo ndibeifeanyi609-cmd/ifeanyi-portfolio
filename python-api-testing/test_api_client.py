@@ -35,6 +35,16 @@ def test_get_user_rejects_invalid_json(api_mock, api_base_url):
         get_user(api_base_url, 7)
 
 
+def test_get_user_rejects_response_with_mismatched_user_id(
+    api_mock, api_base_url, valid_user
+):
+    payload = {**valid_user, "id": 99}
+    api_mock.get(f"{api_base_url}/users/7", json=payload, status_code=200)
+
+    with pytest.raises(ApiError, match="does not match requested user id"):
+        get_user(api_base_url, 7)
+
+
 def test_get_user_rejects_missing_email(api_mock, api_base_url):
     api_mock.get(
         f"{api_base_url}/users/7",
