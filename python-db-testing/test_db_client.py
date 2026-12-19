@@ -92,6 +92,21 @@ def test_transaction_rolls_back_after_error(db_connection):
     assert count_users(db_connection) == 0
 
 
+def test_transaction_commits_successfully(db_connection):
+    with db_connection:
+        user_id = create_user(
+            db_connection,
+            "Ada",
+            "ada@example.test",
+        )
+
+    user = get_user_by_email(db_connection, "ada@example.test")
+
+    assert user is not None
+    assert user["id"] == user_id
+    assert count_users(db_connection) == 1
+
+
 def test_count_users_tracks_insertions(db_connection):
     assert count_users(db_connection) == 0
 
