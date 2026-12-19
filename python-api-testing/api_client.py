@@ -33,6 +33,8 @@ def get_user(base_url, user_id, timeout=5):
     # bool is a subclass of int in Python, but it is not a valid user ID.
     if isinstance(payload["id"], bool) or not isinstance(payload["id"], int):
         raise ApiError("User id must be an integer")
+    if payload["id"] != user_id:
+        raise ApiError("Response user id does not match requested user id")
     if not isinstance(payload["name"], str) or not payload["name"].strip():
         raise ApiError("User name must be a non-empty string")
     if not isinstance(payload["email"], str) or "@" not in payload["email"]:
