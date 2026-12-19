@@ -41,6 +41,18 @@ def test_update_user_email_changes_only_target_record(db_connection):
     assert get_user_by_email(db_connection, "grace@example.test") is not None
 
 
+def test_duplicate_email_update_preserves_original_records(db_connection):
+    ada_id = create_user(db_connection, "Ada", "ada@example.test")
+    grace_id = create_user(db_connection, "Grace", "grace@example.test")
+
+    with pytest.raises(sqlite3.IntegrityError):
+        update_user_email(db_connection, ada_id, "grace@example.test")
+
+    assert get_user_by_email(db_connection, "ada@example.test")["id"] == ada_id
+    assert get_user_by_email(db_connection, "grace@example.test")["id"] == grace_id
+    assert count_users(db_connection) == 2
+
+
 def test_update_returns_zero_for_unknown_user(db_connection):
     assert update_user_email(db_connection, 999, "nobody@example.test") == 0
 
