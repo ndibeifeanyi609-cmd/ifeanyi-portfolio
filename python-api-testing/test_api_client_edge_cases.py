@@ -24,11 +24,20 @@ def test_get_user_rejects_invalid_field_types_and_values(
         get_user(api_base_url, 7)
 
 
-def test_get_user_uses_configured_timeout(api_mock, api_base_url, valid_user):
-    api_mock.get(f"{api_base_url}/users/7", json=valid_user, status_code=200)
+def test_get_user_uses_configured_timeout(api_base_url, valid_user):
+    from unittest.mock import Mock, patch
 
-    assert get_user(api_base_url, 7, timeout=12) == valid_user
-    assert api_mock.last_request.method == "GET"
+    response = Mock()
+    response.json.return_value = valid_user
+
+    with patch("api_client.requests.get", return_value=response) as mock_get:
+        result = get_user(api_base_url, 7, timeout=12)
+
+    assert result == valid_user
+    mock_get.assert_called_once_with(
+        f"{api_base_url}/users/7",
+        timeout=12,
+    )
 
 
 def test_get_user_wraps_unexpected_request_exception(api_mock, api_base_url):
