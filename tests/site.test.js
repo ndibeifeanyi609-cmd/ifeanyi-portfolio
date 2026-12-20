@@ -164,13 +164,15 @@ test("sample QA defect report is evidence-based and linked from the portfolio", 
 
 test("QA execution report records evidence-based outcomes and current CI and Pages runs", () => {
   for (const phrase of [
-    "QA test execution report", "Evidence snapshot: 19 December 2026",
+    "QA test execution report", "Evidence snapshot: 20 December 2026",
     "AUTH-001", "Passed on retest", "DB-001", "Failed · Finding open",
     "DB-002", "Diagnostic confirmed", "TLS-001", "Blocked · Preflight not cleared",
     "UAT-001", "Qualitative feedback collected", "WEB-CI-001",
-    "Latest run #213", "WEB-PUB-001", "Latest run #91",
-    "82407c3ca5ed8e63a39a4aa5b21fba6785d465d7", "AUTH-002", "Not executed",
-    "This report summarises recorded evidence; it does not claim a new test run"
+    "Latest run #224", "WEB-PUB-001", "Latest run #102",
+    "e58a1f3766b4effa15b3713f2ff9b614599e9ad4", "AUTH-002", "Not executed",
+    "This report summarises recorded evidence; it does not claim a new test run",
+    "Portfolio CI #224", "Pages deployment run #102", "129 passed in 0.35 seconds",
+    "100% statement coverage", "100% branch coverage", "DEP0169"
   ]) assert.ok(executionReport.includes(phrase), `Missing execution-report detail: ${phrase}`);
   assert.match(html, /qa-test-execution\.html/);
   assert.match(testPlan, /qa-test-execution\.html/);
