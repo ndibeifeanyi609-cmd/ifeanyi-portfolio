@@ -99,6 +99,11 @@ test("QA case studies document investigation steps, expected and actual results"
     assert.ok(caseStudies.includes(phrase), `Missing investigation detail: ${phrase}`);
   }
   assert.ok(caseStudies.includes("preflight refusals were not bypassed or described as passes"));
+  for (const phrase of [
+    "Portfolio regression test source", "Portfolio CI run #227",
+    "Test-file change history", "portfolio website content",
+    "not a link to the original failed check", "original failed-run identifier is not included"
+  ]) assert.ok(caseStudies.includes(phrase), `Missing Case 05 evidence detail: ${phrase}`);
   assert.ok(caseStudies.includes("not presented as statistically representative results"));
   for (const phrase of [
     "TLS handshake",
