@@ -150,3 +150,17 @@ footer{padding:1.8rem 0;color:#9ba7bb;border-top:1px solid #202a3a;font-size:.88
 .hero h1{font-size:clamp(2.35rem,6.5vw,5.4rem);overflow-wrap:break-word}
 @media(max-width:760px){.engineering-grid{grid-template-columns:1fr}}
 @media(max-width:650px){.hero h1{font-size:clamp(2.15rem,9vw,3.3rem)}}
+
+
+/* Freelance web design portfolio: published work, concepts and staging work are labelled separately. */
+.web-design-section{background:linear-gradient(180deg,#0b111d,#080b12)}
+.web-design-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:2rem}
+.web-design-card{min-width:0;padding:clamp(1.25rem,3vw,1.7rem);border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,#111a2a,#0c1220)}
+.web-design-card h3{margin:1rem 0 .65rem;font-size:1.25rem}
+.web-design-card p,.web-design-card li{color:var(--muted)}
+.web-design-card ul{padding-left:1.2rem}
+.web-design-card li{margin:.4rem 0}
+.web-design-featured{grid-row:span 2;border-color:#3b5680;background:radial-gradient(circle at 90% 5%,rgb(131 170 255 / 12%),transparent 42%),linear-gradient(145deg,#121e32,#0c1220)}
+.web-design-note{margin-top:1.5rem;padding:1.2rem 1.4rem;border:1px solid var(--border);border-radius:14px;background:#101725;color:#b9c2d2}
+.web-design-note strong{color:#f4f6fb}
+@media(max-width:760px){.web-design-grid{grid-template-columns:1fr}.web-design-featured{grid-row:auto}}
