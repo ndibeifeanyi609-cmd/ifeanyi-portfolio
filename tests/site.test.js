@@ -81,7 +81,7 @@ test("professional profile clearly prioritises QA and presents project experienc
 
 
 test("QA case studies document investigation steps, expected and actual results", () => {
-  for (const id of ["oauth-investigation", "database-investigation", "tls-investigation", "tester-feedback", "ci-regression"]) {
+  for (const id of ["oauth-investigation", "database-investigation", "tls-investigation", "tester-feedback", "ci-regression", "python-pytest"]) {
     assert.ok(caseStudies.includes('id="' + id + '"'), `Missing case study: ${id}`);
   }
   for (const phrase of [
@@ -92,7 +92,9 @@ test("QA case studies document investigation steps, expected and actual results"
     "005_auth_rate_limits.sql",
     "sslmode=require",
     "five private testers",
-    "GitHub Actions Node.js 20 check"
+    "GitHub Actions Node.js 20 check",
+    "Portfolio CI run #224", "129 tests", "100% statement coverage", "100% branch coverage",
+    "118 statements", "40 branches", "five portfolio Python modules", "not ChatTBM application coverage"
   ]) {
     assert.ok(caseStudies.includes(phrase), `Missing investigation detail: ${phrase}`);
   }
