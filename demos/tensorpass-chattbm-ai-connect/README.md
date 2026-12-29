@@ -18,7 +18,7 @@ Serve this folder with any static HTTP server. For example, with Node.js:
 npx serve .
 ```
 
-Open the local URL in a browser. Connect using a supported AI account / AI Wallet flow offered by the component. A browser session without the wallet may offer another sign-in path depending on the current AI Connect service.
+Open the local URL in a browser. For an authenticated AI Connect test, make a temporary local-only edit to `index.html`: add `site-key="YOUR_EXISTING_PUBLIC_KEY"` to the `<aiconnect-chat>` element, replacing the placeholder with the public key issued for `chattbm.com`. TensorPass documents that a site's key also works from `http://localhost` and `http://127.0.0.1` at any port. Do not commit this local edit, paste the key into an issue or PR, or deploy it to another domain. The demo remains isolated; this does not add AI Connect to ChatTBM. Connect using a supported AI account / AI Wallet flow offered by the component. A browser session without the wallet may offer another sign-in path depending on the current AI Connect service. The existing key identifies `chattbm.com`; it does not make this portfolio demo a separate Explore listing.
 
 ## Important limitations
 
