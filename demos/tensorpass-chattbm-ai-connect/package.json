@@ -1,0 +1,13 @@
+{
+  "name": "chattbm-tensorpass-ai-connect-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static ChatTBM help assistant demonstration using TensorPass AI Connect",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
